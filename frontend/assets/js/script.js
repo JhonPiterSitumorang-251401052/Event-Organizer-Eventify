@@ -32,7 +32,7 @@ const EVENTS = [
         lokasi: "Grand Hotel Medan, Ballroom Serbaguna",
         tamu: 450,
         catatan: "Dekorasi pelaminan bergaya rustik dengan rundown acara yang rapi.",
-        foto: "image/wedding-1-dekorasi.jpg"
+        foto: "./assets/images/wedding-1-dekorasi.jpg"
     },
     {
         judul: "Pernikahan di Pinggir Danau Toba",
@@ -41,7 +41,7 @@ const EVENTS = [
         lokasi: "Penginapan Tepi Danau, Samosir",
         tamu: 120,
         catatan: "Acara sakral kecil dengan penghulu adat dari Samosir.",
-        foto: "image/wedding-2-pringket.jpg"
+        foto: "./assets/images/wedding-2-pringket.jpg"
     },
     {
         judul: "Wedding Malam di Pegunungan",
@@ -50,7 +50,7 @@ const EVENTS = [
         lokasi: "The Highland Resort, Berastagi",
         tamu: 300,
         catatan: "Suasana pegunungan dengan musik langsung dan lampu gantung.",
-        foto: "image/wedding-3-buku-nikah.jpg"
+        foto: "./assets/images/wedding-3-buku-nikah.jpg"
     },
 
     {
@@ -60,7 +60,7 @@ const EVENTS = [
         lokasi: "Kediaman, Medan Area",
         tamu: 80,
         catatan: "Tema bunga segar dengan photo booth dan permainan interaktif.",
-        foto: "image/birthday-2-sparkler.jpg"
+        foto: "./assets/images/birthday-2-sparkler.jpg"
     },
     {
         judul: "Kids Party Ocean Explorer",
@@ -69,7 +69,7 @@ const EVENTS = [
         lokasi: "Medan Club, Medan Baru",
         tamu: 60,
         catatan: "Pesta anak dengan animator, games, dan hadiah seru.",
-        foto: "image/birthday-1-tema-laut.jpg"
+        foto: "./assets/images/birthday-1-tema-laut.jpg"
     },
     {
         judul: "Surprise Birthday Pak Rangga",
@@ -78,7 +78,7 @@ const EVENTS = [
         lokasi: "Hotel Deli River, Medan",
         tamu: 150,
         catatan: "Kejutan untuk ultah dengan dekorasi balon dan band musik.",
-        foto: "image/birthday-3-meja-makan.jpg"
+        foto: "./assets/images/birthday-3-meja-makan.jpg"
     },
 
     {
@@ -88,7 +88,7 @@ const EVENTS = [
         lokasi: "Hotel Polonia, Medan",
         tamu: 400,
         catatan: "Seminar sehari dengan tiga pemateri dan tim registrasi kami.",
-        foto: "image/seminar-1-audien.jpg"
+        foto: "./assets/images/seminar-1-audien.jpg"
     },
     {
         judul: "Workshop Intensif Data Science",
@@ -97,7 +97,7 @@ const EVENTS = [
         lokasi: "Universitas Sumatera Utara, Medan",
         tamu: 120,
         catatan: "Pelatihan dengan bonus materi cetak dan modul untuk peserta.",
-        foto: "image/seminar-2-panggung.jpg"
+        foto: "./assets/images/seminar-2-panggung.jpg"
     },
     {
         judul: "Talkshow UMKM Malay Deli",
@@ -106,7 +106,7 @@ const EVENTS = [
         lokasi: "Gedung Serbaguna, Deli Serdang",
         tamu: 200,
         catatan: "Diskusi bisnis bersama pelaku UMKM Deli Serdang dan praktisi.",
-        foto: "image/seminar-3-talkshow.jpg"
+        foto: "./assets/images/seminar-3-talkshow.jpg"
     },
 
     {
@@ -116,7 +116,7 @@ const EVENTS = [
         lokasi: "The Highland Resort, Berastagi",
         tamu: 1200,
         catatan: "Gathering karyawan dengan panggung dan berbagai kegiatan selama dua hari.",
-        foto: "image/corporate-1-gathering.jpg"
+        foto: "./assets/images/corporate-1-gathering.jpg"
     },
     {
         judul: "Launching Produk Horizon X",
@@ -125,7 +125,7 @@ const EVENTS = [
         lokasi: "Hotel Marriott Medan",
         tamu: 300,
         catatan: "Peluncuran produk dengan panggung dan dokumentasi foto.",
-        foto: "image/corporate-2-launching.jpg"
+        foto: "./assets/images/corporate-2-launching.jpg"
     },
     {
         judul: "Town Hall dan Konferensi Tahunan",
@@ -134,7 +134,7 @@ const EVENTS = [
         lokasi: "Grand Hotel Medan",
         tamu: 650,
         catatan: "Konferensi internal perusahaan dengan enam sesi paralel.",
-        foto: "image/corporate-3-rapat.jpg"
+        foto: "./assets/images/corporate-3-rapat.jpg"
     }
 ];
 

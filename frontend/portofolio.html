@@ -6,8 +6,8 @@
     <title>Portfolio - Eventify Event Organizer</title>
     <meta name="description" content="Portfolio 12 event Eventify: wedding, birthday, seminar, dan corporate event.">
 
-    <link rel="stylesheet" href="output.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./assets/css/output.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body class="bg-white text-[#011502] antialiased">
     <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-white/90 backdrop-blur transition-shadow">
@@ -26,12 +26,12 @@
         </nav>
         <ul id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#9EC5AB] px-4 py-4 space-y-3 font-medium">
             <li><a href="index.html" class="block hover:text-[#32746D]">Beranda</a></li>
-            <li><a href="#layanan" class="block hover:text-[#32746D]">Layanan</a></li>
+            <li><a href="index.html#layanan" class="block hover:text-[#32746D]">Layanan</a></li>
             <li><a href="portofolio.html" class="block hover:text-[#32746D]">Portfolio</a></li>
             <li><a href="portofolio.html#gallery" class="block hover:text-[#32746D]">Gallery</a></li>
             <li><a href="paket.html" class="block hover:text-[#32746D]">Paket</a></li>
             <li><a href="paket.html#calculator" class="block hover:text-[#32746D]">Kalkulator</a></li>
-            <li><a href="#request" class="block text-[#104F55] font-semibold">Request Event</a></li>
+            <li><a href="paket.html#request" class="block text-[#104F55] font-semibold">Request Event</a></li>
         </ul>
     </header>
 
@@ -64,14 +64,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased">
-
     <main>
-    
-
+        
             <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/birthday-1-tema-laut.jpg" alt="Dekorasi pesta ulang tahun bertema laut" class="w-full h-52 object-cover">
+                    <img src="./assets/images/birthday-1-tema-laut.jpg" alt="Dekorasi pesta ulang tahun bertema laut" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Birthday</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Kediaman, Medan Area</h3>
@@ -79,7 +76,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/wedding-1-dekorasi.jpg" alt="Area dekorasi pernikahan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/wedding-1-dekorasi.jpg" alt="Area dekorasi pernikahan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Wedding</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Ballroom, Grand Hotel Medan</h3>
@@ -87,7 +84,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/corporate-1-gathering.jpg" alt="Panggung acara gathering perusahaan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/corporate-1-gathering.jpg" alt="Panggung acara gathering perusahaan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Corporate</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">The Highland Resort Berastagi</h3>
@@ -95,7 +92,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/seminar-1-audien.jpg" alt="Peserta seminar di dalam auditorium" class="w-full h-52 object-cover">
+                    <img src="./assets/images/seminar-1-audien.jpg" alt="Peserta seminar di dalam auditorium" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Seminar</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Hotel Polonia Medan</h3>
@@ -103,7 +100,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/birthday-2-sparkler.jpg" alt="Perayaan ulang tahun dengan kembang api" class="w-full h-52 object-cover">
+                    <img src="./assets/images/birthday-2-sparkler.jpg" alt="Perayaan ulang tahun dengan kembang api" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Birthday</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Medan Club, Medan Baru</h3>
@@ -111,7 +108,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/wedding-2-pringket.jpg" alt="Dekorasi acara pernikahan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/wedding-2-pringket.jpg" alt="Dekorasi acara pernikahan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Wedding</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Penginapan Tepi Danau Samosir</h3>
@@ -119,7 +116,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/corporate-2-launching.jpg" alt="Acara peluncuran produk perusahaan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/corporate-2-launching.jpg" alt="Acara peluncuran produk perusahaan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Corporate</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Hotel Marriot Medan</h3>
@@ -127,7 +124,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/seminar-2-panggung.jpg" alt="Panggung seminar" class="w-full h-52 object-cover">
+                    <img src="./assets/images/seminar-2-panggung.jpg" alt="Panggung seminar" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Seminar</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Universitas Sumatera Utara, Medan</h3>
@@ -135,7 +132,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/birthday-3-meja-makan.jpg" alt="Meja makan untuk acara ulang tahun" class="w-full h-52 object-cover">
+                    <img src="./assets/images/birthday-3-meja-makan.jpg" alt="Meja makan untuk acara ulang tahun" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Birthday</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Hotel Deli Rivel Medan</h3>
@@ -143,7 +140,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/wedding-3-buku-nikah.jpg" alt="Buku nikah pada acara pernikahan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/wedding-3-buku-nikah.jpg" alt="Buku nikah pada acara pernikahan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Wedding</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">The Highland Berastagi</h3>
@@ -151,7 +148,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/corporate-3-rapat.jpg" alt="Rapat perusahaan" class="w-full h-52 object-cover">
+                    <img src="./assets/images/corporate-3-rapat.jpg" alt="Rapat perusahaan" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Corporate</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Grand Hotel Medan</h3>
@@ -159,7 +156,7 @@
                 </div>
 
                 <div class="gallery-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 cursor-pointer hover:shadow-lg transition transform hover:-translate-y-1" onclick="openLightbox(this)">
-                    <img src="image/seminar-3-talkshow.jpg" alt="Acara talkshow seminar" class="w-full h-52 object-cover">
+                    <img src="./assets/images/seminar-3-talkshow.jpg" alt="Acara talkshow seminar" class="w-full h-52 object-cover">
                     <div class="p-4">
                         <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Seminar</span>
                         <h3 class="text-sm font-bold text-gray-900 mt-1">Gedung Serbaguna, Deli Serdang</h3>
@@ -234,7 +231,7 @@
         </figure>
     </div>
 
-    <script src="script.js"></script>
+    <script src="./assets/js/script.js" defer></script>
 </body>
 </html>
 
