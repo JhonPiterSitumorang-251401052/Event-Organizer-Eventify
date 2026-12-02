@@ -502,7 +502,7 @@ body {
 
 .btn-block { 
     display: block; width: 100%; text-align: center; 
-}\
+}
 
 #confirm-modal, #success-modal { 
     position: fixed; 
