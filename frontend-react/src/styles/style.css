@@ -1,0 +1,339 @@
+/* Gaya tambahan untuk halaman Packages, Services, dan Portfolio */
+
+.catalog-page {
+  padding: 20px;
+  color: #333333;
+}
+
+/* ---------- Menu atas: semua tombol hijau (sama di semua halaman admin) ---------- */
+.admin-topbar .admin-nav .admin-nav-link,
+.admin-topbar .admin-nav .btn-logout {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: #32746d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.admin-topbar .admin-nav .admin-nav-link:hover {
+  background-color: #104f55;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* Halaman yang sedang dibuka: hijau tua + tebal */
+.admin-topbar .admin-nav .admin-nav-link.active,
+.admin-topbar .admin-nav .admin-nav-link.active:hover {
+  background-color: #104f55;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.admin-topbar .admin-nav .btn-logout {
+  background-color: #010505;
+}
+
+.admin-topbar .admin-nav .btn-logout:hover {
+  background-color: #104f55;
+}
+
+/* ---------- Kartu paket ---------- */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.package-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #e2e8e3;
+  border-radius: 7px;
+  background-color: white;
+}
+
+.package-card.is-popular {
+  border: 2px solid #32746d;
+}
+
+.package-badge {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background-color: #32746d;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.package-card h3 {
+  margin: 0 0 6px;
+  color: #104f55;
+  font-size: 20px;
+}
+
+.package-tagline {
+  margin: 0 0 18px;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.package-price {
+  margin-bottom: 4px;
+  color: #104f55;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.package-price-note {
+  margin-bottom: 18px;
+  color: #999999;
+  font-size: 12px;
+}
+
+.package-features {
+  flex: 1;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.package-features li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  border-bottom: 1px solid #f0f3f0;
+  color: #555555;
+  font-size: 14px;
+}
+
+.package-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #32746d;
+  font-weight: 700;
+}
+
+.package-card .admin-primary-button {
+  width: 100%;
+}
+
+.compare-yes {
+  color: #32746d;
+  font-weight: 700;
+}
+
+.compare-no {
+  color: #bbbbbb;
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+  font-weight: 600;
+  color: #104f55;
+}
+
+/* ---------- Filter (dipakai Services & Portfolio) ---------- */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.catalog-toolbar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.catalog-toolbar input:focus {
+  outline: none;
+  border-color: #32746d;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-chip {
+  padding: 8px 14px;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  background-color: white;
+  color: #104f55;
+  font-size: 13px;
+}
+
+.filter-chip:hover {
+  border-color: #32746d;
+}
+
+.filter-chip.active {
+  border-color: #32746d;
+  background-color: #32746d;
+  color: white;
+}
+
+.catalog-count {
+  margin: 0 0 14px;
+  color: #777777;
+  font-size: 13px;
+}
+
+/* ---------- Kartu layanan ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service-card {
+  padding: 22px;
+  border: 1px solid #e2e8e3;
+  border-radius: 7px;
+  background-color: white;
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background-color: #e9f3f2;
+  color: #104f55;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.service-card h3 {
+  margin: 0 0 8px;
+  color: #104f55;
+  font-size: 17px;
+}
+
+.service-card p {
+  margin: 0 0 14px;
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.service-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background-color: #f5f7f5;
+  border: 1px solid #dddddd;
+  color: #104f55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Kartu portofolio ---------- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  border: 1px solid #e2e8e3;
+  border-radius: 7px;
+  background-color: white;
+}
+
+.portfolio-cover {
+  display: flex;
+  align-items: flex-end;
+  height: 140px;
+  padding: 14px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cover-pernikahan {
+  background: linear-gradient(135deg, #104f55, #32746d);
+}
+
+.cover-korporat {
+  background: linear-gradient(135deg, #1f3b4d, #4a7c93);
+}
+
+.cover-ulang-tahun {
+  background: linear-gradient(135deg, #8a5a1c, #d29a4a);
+}
+
+.cover-seminar {
+  background: linear-gradient(135deg, #3d4a2f, #7a9163);
+}
+
+.portfolio-body {
+  padding: 18px;
+}
+
+.portfolio-body h3 {
+  margin: 0 0 6px;
+  color: #104f55;
+  font-size: 17px;
+}
+
+.portfolio-meta {
+  margin: 0 0 10px;
+  color: #999999;
+  font-size: 12px;
+}
+
+.portfolio-body p {
+  margin: 0 0 14px;
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.portfolio-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .package-grid,
+  .service-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-page {
+    padding: 12px;
+  }
+
+  .package-grid,
+  .service-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
