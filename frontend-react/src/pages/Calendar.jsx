@@ -28,7 +28,7 @@ function formatDateKey(year, monthIndex, day) {
   return `${year}-${mm}-${dd}`
 }
 
-function Calendar({ adminUser, onLogout }) {
+function Calendar({ adminUser, onLogout, onNavigate }) {
   const [currentDate, setCurrentDate] = useState(() => new Date(2026, 11, 1))
   const [schedules, setSchedules] = useState([])
   const [selectedDate, setSelectedDate] = useState('2026-12-05')
@@ -204,6 +204,21 @@ function Calendar({ adminUser, onLogout }) {
         </div>
 
         <nav className="admin-nav">
+          <button
+            className="admin-nav-link"
+            onClick={() => onNavigate('dashboard')}
+          >
+            Dashboard
+          </button>
+          <button
+            className="admin-nav-link"
+            onClick={() => onNavigate('booking')}
+          >
+            Booking
+          </button>
+          <button className="admin-nav-link active">
+            Kalender
+          </button>
           <span className="admin-badge">{adminUser?.email || 'Admin'}</span>
           <button type="button" className="btn-logout" onClick={onLogout}>
             Logout
