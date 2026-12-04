@@ -1,11 +1,8 @@
-/* Gaya tambahan untuk halaman Packages, Services, dan Portfolio */
-
 .catalog-page {
   padding: 20px;
   color: #333333;
 }
 
-/* ---------- Menu atas: semua tombol hijau (sama di semua halaman admin) ---------- */
 .admin-topbar .admin-nav .admin-nav-link,
 .admin-topbar .admin-nav .btn-logout {
   padding: 9px 14px;
@@ -24,7 +21,6 @@
   font-weight: 400;
 }
 
-/* Halaman yang sedang dibuka: hijau tua + tebal */
 .admin-topbar .admin-nav .admin-nav-link.active,
 .admin-topbar .admin-nav .admin-nav-link.active:hover {
   background-color: #104f55;
@@ -40,7 +36,6 @@
   background-color: #104f55;
 }
 
-/* ---------- Kartu paket ---------- */
 .package-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -142,7 +137,6 @@
   color: #104f55;
 }
 
-/* ---------- Filter (dipakai Services & Portfolio) ---------- */
 .catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -196,7 +190,6 @@
   font-size: 13px;
 }
 
-/* ---------- Kartu layanan ---------- */
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -248,7 +241,6 @@
   font-weight: 600;
 }
 
-/* ---------- Kartu portofolio ---------- */
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -317,7 +309,6 @@
   gap: 8px;
 }
 
-/* ---------- Responsif ---------- */
 @media (max-width: 900px) {
   .package-grid,
   .service-grid,
