@@ -107,6 +107,24 @@ function Booking({ adminUser, onLogout, onNavigate }) {
           >
             Kalender
           </button>
+                    <button
+            className="admin-nav-link"
+            onClick={() => onNavigate('packages')}
+          >
+            Paket
+          </button>
+          <button
+            className="admin-nav-link"
+            onClick={() => onNavigate('services')}
+          >
+            Layanan
+          </button>
+          <button
+            className="admin-nav-link"
+            onClick={() => onNavigate('portfolio')}
+          >
+            Portofolio
+          </button>
 
           <span className="admin-badge">
             {adminUser?.email || 'Admin'}
