@@ -4,6 +4,9 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Booking from './pages/Booking'
 import Calendar from './pages/Calendar'
+import Packages from './pages/Packages'
+import Services from './pages/Services'
+import Portfolio from './pages/Portfolio'
 
 import {
   getAdminSession,
@@ -50,6 +53,18 @@ function App() {
 
   if (activePage === 'calendar') {
     return <Calendar {...pageProps} />
+  }
+
+  if (activePage === 'packages') {
+    return <Packages {...pageProps} />
+  }
+
+  if (activePage === 'services') {
+    return <Services {...pageProps} />
+  }
+
+  if (activePage === 'portfolio') {
+    return <Portfolio {...pageProps} />
   }
 
   return <Dashboard {...pageProps} />
