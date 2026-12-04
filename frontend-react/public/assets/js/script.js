@@ -241,6 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const calcResult = document.getElementById("calc-result");
     const calcError = document.getElementById("calc-error");
 
+
     if (btnHitung && selectJenis && selectPaket && inputTamu && calcResult && calcError) {
         const hargaPaket = {
             basic: 15000000,
@@ -267,7 +268,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const biayaPaket = hargaPaket[selectPaket.value];
             const biayaTamu = biayaPerTamu[selectJenis.value] * jumlahTamu;
             const biayaTambahan = Array.from(document.querySelectorAll('input[name="addon"]:checked'))
-                .reduce(function (total, tambahan) {
+                .reduce(function (total,tambahan) {
                     return total + (hargaTambahan[tambahan.value] || 0);
                 }, 0);
 
@@ -459,9 +460,7 @@ document.addEventListener('keydown', function(event) {
             .toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
         document.getElementById("cf-tamu").textContent = document.getElementById("tamu").value + " orang";
         document.getElementById("cf-pesan").textContent = document.getElementById("pesan").value.trim() || "-";
-        document.getElementById("confirm-modal").classList.remove("hidden");
-    });
-
+        document.getElementById("confirm-modal").classList.remove("hid
 })();
     (function () {
     const form = document.getElementById("request-form");
