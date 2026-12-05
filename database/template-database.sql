@@ -3,8 +3,8 @@
 -- ====================================================================================
 -- Judul Proyek : [Eventify Event Organizer]
 -- Lab          : [Lab 1 & Lab 2]
--- Anggota      : (NIM | Nama Lengkap)
---   1. [251401] | [Carlos...] (Ketua)
+-- Anggota      : 
+--   1. [251401112] | [Carlos Annacondia Meliala] (Ketua)
 --   2. [251401052] | [Jhon Piter Situmorang]
 --   3. [251401085] | [Alfandy Foncesa Simanjorang]
 --   4. [251401] | [isi nama lengkap]
