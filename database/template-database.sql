@@ -6,7 +6,7 @@
 -- Anggota      : (NIM | Nama Lengkap)
 --   1. [251401] | [Carlos...] (Ketua)
 --   2. [251401052] | [Jhon Piter Situmorang]
---   3. [251401] | [isi nama lengkap]
+--   3. [251401085] | [Alfandy Foncesa Simanjorang]
 --   4. [251401] | [isi nama lengkap]
 --   5. [251401] | [isi nama lengkap]
 -- ====================================================================================
