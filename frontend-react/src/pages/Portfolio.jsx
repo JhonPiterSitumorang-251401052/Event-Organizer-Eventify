@@ -21,6 +21,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 400,
     paket: 'Exclusive',
+    gambar: '/assets/images/wedding-1-dekorasi.jpg',
     deskripsi:
       'Resepsi bertema garden party dengan dekorasi bunga segar dan hiburan live music.',
   },
@@ -32,6 +33,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 250,
     paket: 'Premium',
+    gambar: '/assets/images/corporate-2-launching.jpg',
     deskripsi:
       'Peluncuran produk baru lengkap dengan panggung, LED screen, dan sesi media.',
   },
@@ -43,6 +45,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 120,
     paket: 'Basic',
+    gambar: '/assets/images/birthday-2-sparkler.jpg',
     deskripsi:
       'Pesta ulang tahun ke-17 bertema pastel dengan photo booth dan dessert table.',
   },
@@ -54,6 +57,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 300,
     paket: 'Premium',
+    gambar: '/assets/images/seminar-1-audien.jpg',
     deskripsi:
       'Seminar dengan tiga pembicara, registrasi digital, dan sesi tanya jawab interaktif.',
   },
@@ -65,6 +69,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 350,
     paket: 'Exclusive',
+    gambar: '/assets/images/corporate-1-gathering.jpg',
     deskripsi:
       'Malam apresiasi karyawan dengan dress code formal, hiburan, dan pemberian penghargaan.',
   },
@@ -76,6 +81,7 @@ const PORTFOLIOS = [
     lokasi: 'Pekanbaru',
     tamu: 200,
     paket: 'Premium',
+    gambar: '/assets/images/wedding-2-pringket.jpg',
     deskripsi:
       'Pernikahan adat dengan pelaminan tradisional dan dokumentasi foto serta video.',
   },
@@ -192,7 +198,14 @@ function Portfolio({ adminUser, onLogout, onNavigate }) {
             {filteredPortfolios.map((item) => (
               <article key={item.id} className="portfolio-card">
                 <div className={`portfolio-cover ${coverClass(item.kategori)}`}>
-                  {item.kategori}
+                  {item.gambar && (
+                    <img
+                       src={item.gambar}
+                       alt={item.judul}
+                       className="portfolio-cover-img"
+                     />
+                  )}
+                 <span className="portfolio-category-badge">{item.kategori}</span>
                 </div>
 
                 <div className="portfolio-body">
