@@ -57,8 +57,8 @@ ON CONFLICT (nama_paket) DO NOTHING;
 -- ------------------------------------------------------------------------------------
 
 INSERT INTO layanan
-(nama_layanan, deskripsi, harga)
-SELECT data.nama, data.deskripsi, 0
+(nama_layanan, deskripsi, harga, kategori)
+SELECT data.nama, data.deskripsi, 0, 'Jenis Acara'
 FROM (
     VALUES
     (
@@ -172,6 +172,9 @@ FROM (
 )
 JOIN pelanggan p ON p.nama = v.nama_pelanggan
 JOIN paket pk ON pk.nama_paket = v.nama_paket
+-- Dipaksa urut supaya id booking selalu sama dengan urutan EVT-001..EVT-010,
+-- sehingga baris di tabel jadwal dan detail_booking tidak tertukar.
+ORDER BY v.kode_booking
 ON CONFLICT (kode_booking) DO NOTHING;
 
 SELECT * FROM booking;
@@ -190,19 +193,56 @@ INSERT INTO jadwal (
     waktu_selesai,
     lokasi,
     status,
+    slot_status,
+    judul_event,
+    klien,
+    paket,
     catatan
 )
-VALUES
-(1, '2026-02-14', '08:00', '17:00', 'Medan', 'Selesai', 'Persiapan dan pelaksanaan pernikahan'),
-(2, '2026-03-20', '08:00', '16:00', 'Deli Serdang', 'Selesai', 'Persiapan seminar teknologi'),
-(3, '2026-04-10', '09:00', '18:00', 'Medan', 'Selesai', 'Persiapan corporate gathering'),
-(4, '2026-12-20', '09:00', '17:00', 'Medan', 'Terjadwal', 'Persiapan ulang tahun'),
-(5, '2026-12-28', '08:00', '17:00', 'Deli Serdang', 'Terjadwal', 'Persiapan pernikahan keluarga'),
-(6, '2027-01-15', '09:00', '18:00', 'Medan', 'Terjadwal', 'Persiapan company anniversary'),
-(7, '2027-01-25', '10:00', '17:00', 'Medan', 'Terjadwal', 'Persiapan birthday party'),
-(8, '2027-02-10', '08:00', '16:00', 'Deli Serdang', 'Terjadwal', 'Persiapan seminar pendidikan'),
-(9, '2027-02-20', '08:00', '18:00', 'Medan', 'Terjadwal', 'Persiapan wedding celebration'),
-(10, '2027-03-05', '09:00', '15:00', 'Medan', 'Terjadwal', 'Persiapan corporate meeting');
+SELECT
+    b.id,
+    b.tanggal_event,
+    v.waktu_mulai::time,
+    v.waktu_selesai::time,
+    b.lokasi,
+    v.status_operasional,
+    'booked',
+    b.nama_event,
+    p.nama,
+    pk.nama_paket,
+    v.catatan
+FROM (
+    VALUES
+    (1,  '08:00', '17:00', 'Selesai',   'Persiapan dan pelaksanaan pernikahan'),
+    (2,  '08:00', '16:00', 'Selesai',   'Persiapan seminar teknologi'),
+    (3,  '09:00', '18:00', 'Selesai',   'Persiapan corporate gathering'),
+    (4,  '09:00', '17:00', 'Terjadwal', 'Persiapan ulang tahun'),
+    (5,  '08:00', '17:00', 'Terjadwal', 'Persiapan pernikahan keluarga'),
+    (6,  '09:00', '18:00', 'Terjadwal', 'Persiapan company anniversary'),
+    (7,  '10:00', '17:00', 'Terjadwal', 'Persiapan birthday party'),
+    (8,  '08:00', '16:00', 'Terjadwal', 'Persiapan seminar pendidikan'),
+    (9,  '08:00', '18:00', 'Terjadwal', 'Persiapan wedding celebration'),
+    (10, '09:00', '15:00', 'Terjadwal', 'Persiapan corporate meeting')
+) AS v(booking_id, waktu_mulai, waktu_selesai, status_operasional, catatan)
+JOIN booking b ON b.id = v.booking_id
+JOIN pelanggan p ON p.id = b.pelanggan_id
+JOIN paket pk ON pk.id = b.paket_id
+WHERE NOT EXISTS (
+    SELECT 1 FROM jadwal j WHERE j.booking_id = v.booking_id
+);
+
+-- Contoh slot yang diblokir admin (tidak terikat pada booking tertentu).
+INSERT INTO jadwal
+    (tanggal, waktu_mulai, waktu_selesai, lokasi, status, slot_status,
+     judul_event, klien, paket, catatan)
+SELECT
+    DATE '2026-12-24', '08:00', '22:00', 'Grand Ballroom Medan', 'Terjadwal', 'blocked',
+    'Venue dikunci untuk perawatan berkala', '-', '-',
+    'Venue tidak dapat digunakan pada tanggal tersebut.'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jadwal j
+    WHERE j.tanggal = DATE '2026-12-24' AND j.slot_status = 'blocked'
+);
 
 SELECT * FROM jadwal
 ORDER BY id;
@@ -211,12 +251,12 @@ ORDER BY id;
 -- 6. DATA LAYANAN TAMBAHAN EVENTIFY
 -- ------------------------------------------------------------------------------------
 
-INSERT INTO layanan (nama_layanan, deskripsi, harga, aktif)
+INSERT INTO layanan (nama_layanan, deskripsi, harga, kategori, aktif)
 VALUES
-('Dekorasi Tambahan', 'Dekorasi tambahan sesuai tema acara', 3000000, TRUE),
-('Dokumentasi Foto dan Video', 'Jasa dokumentasi foto dan video acara', 2500000, TRUE),
-('Sound System Tambahan', 'Peralatan audio tambahan untuk acara', 1500000, TRUE),
-('Catering Tambahan', 'Layanan konsumsi tambahan untuk tamu', 5000000, TRUE);
+('Dekorasi Tambahan', 'Dekorasi tambahan sesuai tema acara', 3000000, 'Layanan Pendukung', TRUE),
+('Dokumentasi Foto dan Video', 'Jasa dokumentasi foto dan video acara', 2500000, 'Layanan Pendukung', TRUE),
+('Sound System Tambahan', 'Peralatan audio tambahan untuk acara', 1500000, 'Layanan Pendukung', TRUE),
+('Catering Tambahan', 'Layanan konsumsi tambahan untuk tamu', 5000000, 'Layanan Pendukung', TRUE);
 
 SELECT id, nama_layanan, harga
 FROM layanan
@@ -392,6 +432,16 @@ VALUES
     TRUE
 );
 
+-- Isi nama paket portofolio berdasarkan jumlah tamu, supaya halaman
+-- Portofolio admin tidak menampilkan "Paket -".
+UPDATE portfolio
+SET nama_paket = CASE
+    WHEN jumlah_tamu <= 100 THEN 'Basic'
+    WHEN jumlah_tamu <= 250 THEN 'Premium'
+    ELSE 'Exclusive'
+END
+WHERE nama_paket IS NULL;
+
 -- ------------------------------------------------------------------------------------
 -- 9. DATA GALLERY EVENTIFY
 -- ------------------------------------------------------------------------------------
@@ -446,3 +496,19 @@ UNION ALL
 SELECT 'portfolio', COUNT(*) FROM portfolio
 UNION ALL
 SELECT 'gallery', COUNT(*) FROM gallery;
+-- ------------------------------------------------------------------------------------
+-- 10. DATA ADMIN EVENTIFY
+-- ------------------------------------------------------------------------------------
+-- Password semua akun: admin123 (disimpan sebagai hash bcrypt).
+-- Dipakai oleh POST /api/auth/login pada backend.
+
+INSERT INTO admin (nama, email, password)
+VALUES
+('Carlos Annacondia Meliala', 'carlos@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
+('Jhon Piter Situmorang', 'jhon@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
+('Alfandy Foncesa Simanjorang', 'alfandy@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
+('Humairo Hendrifa', 'humairo@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
+('Admin Eventify', 'admin@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC')
+ON CONFLICT (email) DO NOTHING;
+
+SELECT id, nama, email FROM admin ORDER BY id;

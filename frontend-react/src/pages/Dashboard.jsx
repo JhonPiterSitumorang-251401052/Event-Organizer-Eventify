@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { fetchSchedules } from '../services/scheduleService'
+import Navbar from '../components/Navbar'
 
 function Dashboard({ adminUser, onLogout, onNavigate }) {
   const [schedules, setSchedules] = useState([])
@@ -60,62 +61,13 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
 
   return (
     <div className="admin-page">
-      <header className="admin-topbar">
-        <div>
-          <h1 className="logo">
-            <span className="logo-event">Event</span>
-            <span className="logo-ify">ify</span>
-          </h1>
-          <span className="login-subtitle">Admin Dashboard</span>
-        </div>
-
-        <nav className="admin-nav">
-          <button
-            className="admin-nav-link active"
-            onClick={() => onNavigate('dashboard')}
-          >
-            Dashboard
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('booking')}
-          >
-            Booking
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('calendar')}
-          >
-            Kalender
-          </button>         
-           <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('packages')}
-          >
-            Paket
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('services')}
-          >
-            Layanan
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('portfolio')}
-          >
-            Portofolio
-          </button>
-
-          <span className="admin-badge">
-            {adminUser?.email || 'Admin'}
-          </span>
-
-          <button type="button" className="btn-logout" onClick={onLogout}>
-            Logout
-          </button>
-        </nav>
-      </header>
+      <Navbar
+        active="dashboard"
+        onNavigate={onNavigate}
+        adminUser={adminUser}
+        onLogout={onLogout}
+        subtitle="Admin Dashboard"
+      />
 
       <main className="admin-content">
         <div className="admin-page-heading">

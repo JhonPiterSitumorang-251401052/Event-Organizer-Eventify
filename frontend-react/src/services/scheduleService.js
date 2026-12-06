@@ -78,7 +78,7 @@ export async function loginAdmin(email, password) {
       setAdminSession(session)
       return session
     }
-    throw new Error('Masukkan email dan password admin.')
+    throw new Error('Masukkan email dan password admin.', { cause: err })
   }
 }
 

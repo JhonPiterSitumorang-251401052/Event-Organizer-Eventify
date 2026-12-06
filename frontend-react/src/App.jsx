@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -14,16 +14,11 @@ import {
 } from './services/scheduleService'
 
 function App() {
-  const [adminUser, setAdminUser] = useState(null)
-  const [activePage, setActivePage] = useState('dashboard')
-
-  useEffect(() => {
+  const [adminUser, setAdminUser] = useState(() => {
     const existing = getAdminSession()
-
-    if (existing?.role === 'admin') {
-      setAdminUser(existing)
-    }
-  }, [])
+    return existing?.role === 'admin' ? existing : null
+  })
+  const [activePage, setActivePage] = useState('dashboard')
 
   const handleLoginSuccess = (session) => {
     setAdminSession(session)

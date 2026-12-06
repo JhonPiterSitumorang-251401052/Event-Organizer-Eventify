@@ -10,6 +10,9 @@ build/
 .env.*
 !.env.example
 
+# Uploaded files
+backend/src/uploads/
+
 # Logs
 *.log
 npm-debug.log*

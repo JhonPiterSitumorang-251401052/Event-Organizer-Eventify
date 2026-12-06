@@ -460,7 +460,9 @@ document.addEventListener('keydown', function(event) {
             .toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
         document.getElementById("cf-tamu").textContent = document.getElementById("tamu").value + " orang";
         document.getElementById("cf-pesan").textContent = document.getElementById("pesan").value.trim() || "-";
-        document.getElementById("confirm-modal").classList.remove("hid
+        document.getElementById("confirm-modal").classList.remove("hidden");
+    });
+
 })();
     (function () {
     const form = document.getElementById("request-form");

@@ -377,3 +377,152 @@
 .portfolio-card:hover .portfolio-cover-img {
   filter: saturate(1.15) brightness(1.03);
 }
+
+/* ==========================================================================
+   FORM TAMPAK/UBAH PORTFOLIO (admin)
+   ========================================================================== */
+.admin-feedback {
+  margin: -10px 0 18px;
+  padding: 10px 14px;
+  border: 1px solid #9ec5ab;
+  border-radius: 6px;
+  background-color: #e9f3f2;
+  color: #104f55;
+  font-size: 13px;
+}
+
+.portfolio-form {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.portfolio-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.portfolio-form-head h3 {
+  margin: 0;
+  color: #104f55;
+  font-size: 18px;
+}
+
+.portfolio-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.portfolio-form-wide {
+  grid-column: span 3;
+}
+
+.portfolio-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #104f55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.portfolio-form input,
+.portfolio-form select,
+.portfolio-form textarea {
+  padding: 9px 11px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.portfolio-form input:focus,
+.portfolio-form select:focus,
+.portfolio-form textarea:focus {
+  outline: none;
+  border-color: #32746d;
+}
+
+.portfolio-form textarea {
+  resize: vertical;
+}
+
+.portfolio-form small {
+  color: #777777;
+  font-weight: 400;
+}
+
+.portfolio-form .form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.portfolio-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f3f0;
+}
+
+.portfolio-actions .admin-text-button {
+  padding: 6px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.portfolio-actions .admin-text-button:hover {
+  border-color: #32746d;
+}
+
+.admin-text-button.danger {
+  color: #b02a37;
+}
+
+.admin-text-button.danger:hover {
+  color: #ffffff;
+  background-color: #b02a37;
+  border-color: #b02a37;
+}
+
+/* Sampul portofolio memakai kategori bahasa Inggris, sama seperti database. */
+.cover-wedding {
+  background: linear-gradient(135deg, #104f55, #32746d);
+}
+
+.cover-birthday {
+  background: linear-gradient(135deg, #8a5a1c, #d29a4a);
+}
+
+.cover-corporate {
+  background: linear-gradient(135deg, #1f3b4d, #4a7c93);
+}
+
+@media (max-width: 900px) {
+  .portfolio-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-form-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-form-wide {
+    grid-column: span 1;
+  }
+}

@@ -5,6 +5,7 @@ import {
   fetchSchedules,
   updateSchedule,
 } from '../services/scheduleService'
+import Navbar from '../components/Navbar'
 
 const DAYS_HEADER = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
 const MONTH_NAMES = [
@@ -194,55 +195,13 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
 
   return (
     <div className="admin-calendar-page">
-      <header className="admin-topbar">
-        <div>
-          <h1 className="logo">
-            <span className="logo-event">Event</span>
-            <span className="logo-ify">ify</span>
-          </h1>
-          <span className="login-subtitle">Kalender Jadwal Admin</span>
-        </div>
-
-        <nav className="admin-nav">
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('dashboard')}
-          >
-            Dashboard
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('booking')}
-          >
-            Booking
-          </button>
-          <button className="admin-nav-link active">
-            Kalender
-          </button>
-                    <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('packages')}
-          >
-            Paket
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('services')}
-          >
-            Layanan
-          </button>
-          <button
-            className="admin-nav-link"
-            onClick={() => onNavigate('portfolio')}
-          >
-            Portofolio
-          </button>
-          <span className="admin-badge">{adminUser?.email || 'Admin'}</span>
-          <button type="button" className="btn-logout" onClick={onLogout}>
-            Logout
-          </button>
-        </nav>
-      </header>
+      <Navbar
+        active="calendar"
+        onNavigate={onNavigate}
+        adminUser={adminUser}
+        onLogout={onLogout}
+        subtitle="Kalender Jadwal Admin"
+      />
 
       <div className="calendar-layout">
         <section className="calendar-card">

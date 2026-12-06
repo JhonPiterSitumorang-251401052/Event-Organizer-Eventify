@@ -1,16 +1,10 @@
-
+import { useEffect, useState } from 'react'
 import '../styles/style.css'
+import Navbar from '../components/Navbar'
+import { getPackages } from '../services/api'
 
-const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'booking', label: 'Booking' },
-  { id: 'calendar', label: 'Kalender' },
-  { id: 'packages', label: 'Paket' },
-  { id: 'services', label: 'Layanan' },
-  { id: 'portfolio', label: 'Portofolio' },
-]
-
-const PACKAGES = [
+/** Tampilan awal, dipakai hanya bila backend belum bisa dihubungi. */
+const DEFAULT_PACKAGES = [
   {
     name: 'Basic',
     tagline: 'Untuk acara sederhana, hingga 100 tamu',
@@ -125,6 +119,27 @@ const formatRupiah = (value) =>
   }).format(value)
 
 function Packages({ adminUser, onLogout, onNavigate }) {
+  const [packages, setPackages] = useState(DEFAULT_PACKAGES)
+
+  useEffect(() => {
+    let alive = true
+
+    ;(async () => {
+      try {
+        const data = await getPackages()
+        if (alive && Array.isArray(data) && data.length > 0) {
+          setPackages(data.map((pkg) => ({ unavailable: [], ...pkg })))
+        }
+      } catch {
+        // Backend belum jalan: tetap memakai data tampilan awal.
+      }
+    })()
+
+    return () => {
+      alive = false
+    }
+  }, [])
+
   const renderCell = (value) => {
     if (value === true) {
       return <span className="compare-yes">✓</span>
@@ -139,42 +154,13 @@ function Packages({ adminUser, onLogout, onNavigate }) {
 
   return (
     <div className="admin-page catalog-page">
-      <header className="admin-topbar">
-        <div>
-          <h1 className="logo">
-            <span className="logo-event">Event</span>
-            <span className="logo-ify">ify</span>
-          </h1>
-          <span className="login-subtitle">Paket Event</span>
-        </div>
-
-        <nav className="admin-nav">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`admin-nav-link ${
-                item.id === 'packages' ? 'active' : ''
-              }`}
-              onClick={() => onNavigate(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-
-          <span className="admin-badge">
-            {adminUser?.email || 'Admin'}
-          </span>
-
-          <button
-            type="button"
-            className="btn-logout"
-            onClick={onLogout}
-          >
-            Logout
-          </button>
-        </nav>
-      </header>
+      <Navbar
+        active="packages"
+        onNavigate={onNavigate}
+        adminUser={adminUser}
+        onLogout={onLogout}
+        subtitle="Paket Event"
+      />
 
       <main className="admin-content">
         <div className="admin-page-heading">
@@ -195,7 +181,7 @@ function Packages({ adminUser, onLogout, onNavigate }) {
         </div>
 
         <section className="package-grid">
-          {PACKAGES.map((pkg) => (
+          {packages.map((pkg) => (
             <article
               key={pkg.name}
               className={`package-card ${
@@ -221,7 +207,7 @@ function Packages({ adminUser, onLogout, onNavigate }) {
                 ))}
               </ul>
 
-              {pkg.unavailable.length > 0 && (
+              {pkg.unavailable?.length > 0 && (
                 <ul className="package-unavailable">
                   {pkg.unavailable.map((feature) => (
                     <li key={feature}>{feature}</li>
@@ -248,7 +234,7 @@ function Packages({ adminUser, onLogout, onNavigate }) {
               <thead>
                 <tr>
                   <th>Fasilitas</th>
-                  {PACKAGES.map((pkg) => (
+                  {packages.map((pkg) => (
                     <th key={pkg.name}>{pkg.name}</th>
                   ))}
                 </tr>
@@ -260,7 +246,7 @@ function Packages({ adminUser, onLogout, onNavigate }) {
                     <td>{row.label}</td>
 
                     {row.values.map((value, index) => (
-                      <td key={PACKAGES[index].name}>
+                      <td key={packages[index]?.name || index}>
                         {renderCell(value)}
                       </td>
                     ))}

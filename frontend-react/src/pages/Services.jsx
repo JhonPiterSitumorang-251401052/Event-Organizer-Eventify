@@ -1,18 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import '../styles/style.css'
-
-const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'booking', label: 'Booking' },
-  { id: 'calendar', label: 'Kalender' },
-  { id: 'packages', label: 'Paket' },
-  { id: 'services', label: 'Layanan' },
-  { id: 'portfolio', label: 'Portofolio' },
-]
+import Navbar from '../components/Navbar'
+import { getServices } from '../services/api'
 
 const CATEGORIES = ['Semua', 'Jenis Acara', 'Layanan Pendukung']
 
-const SERVICES = [
+const DEFAULT_SERVICES = [
   {
     id: 1,
     nama: 'Wedding Organizer',
@@ -89,11 +82,24 @@ const getInitials = (name) =>
 function Services({ adminUser, onLogout, onNavigate }) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('Semua')
+  const [services, setServices] = useState(DEFAULT_SERVICES)
+
+  useEffect(() => {
+    let active = true
+    getServices()
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) setServices(data)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   const filteredServices = useMemo(() => {
     const keyword = search.trim().toLowerCase()
 
-    return SERVICES.filter((item) => {
+    return services.filter((item) => {
       const matchesCategory = category === 'Semua' || item.kategori === category
       const matchesSearch =
         item.nama.toLowerCase().includes(keyword) ||
@@ -101,38 +107,17 @@ function Services({ adminUser, onLogout, onNavigate }) {
 
       return matchesCategory && matchesSearch
     })
-  }, [search, category])
+  }, [search, category, services])
 
   return (
     <div className="admin-page catalog-page">
-      <header className="admin-topbar">
-        <div>
-          <h1 className="logo">
-            <span className="logo-event">Event</span>
-            <span className="logo-ify">ify</span>
-          </h1>
-          <span className="login-subtitle">Layanan Eventify</span>
-        </div>
-
-        <nav className="admin-nav">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`admin-nav-link ${item.id === 'services' ? 'active' : ''}`}
-              onClick={() => onNavigate(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-
-          <span className="admin-badge">{adminUser?.email || 'Admin'}</span>
-
-          <button type="button" className="btn-logout" onClick={onLogout}>
-            Logout
-          </button>
-        </nav>
-      </header>
+      <Navbar
+        active="services"
+        onNavigate={onNavigate}
+        adminUser={adminUser}
+        onLogout={onLogout}
+        subtitle="Layanan Eventify"
+      />
 
       <main className="admin-content">
         <div className="admin-page-heading">
@@ -172,7 +157,7 @@ function Services({ adminUser, onLogout, onNavigate }) {
         </div>
 
         <p className="catalog-count">
-          Menampilkan {filteredServices.length} dari {SERVICES.length} layanan
+          Menampilkan {filteredServices.length} dari {services.length} layanan
         </p>
 
         {filteredServices.length === 0 ? (

@@ -46,6 +46,8 @@ CREATE TABLE IF NOT EXISTS layanan (
     id SERIAL PRIMARY KEY,
     nama_layanan VARCHAR(100) NOT NULL,
     deskripsi TEXT,
+    kategori VARCHAR(50) NOT NULL DEFAULT 'Jenis Acara'
+        CHECK (kategori IN ('Jenis Acara', 'Layanan Pendukung')),
     harga NUMERIC(15,2) NOT NULL DEFAULT 0 CHECK (harga >= 0),
     aktif BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -110,14 +112,27 @@ CREATE TABLE IF NOT EXISTS detail_booking (
 
 CREATE TABLE IF NOT EXISTS jadwal (
     id SERIAL PRIMARY KEY,
-    booking_id INTEGER NOT NULL UNIQUE
-        REFERENCES booking(id) ON DELETE CASCADE,
+
+    -- Boleh kosong: slot manual (diblokir atau ditandai kosong oleh admin)
+    -- yang tidak terikat pada satu booking tertentu.
+    booking_id INTEGER REFERENCES booking(id) ON DELETE CASCADE,
+
     tanggal DATE NOT NULL,
     waktu_mulai TIME,
     waktu_selesai TIME,
     lokasi TEXT,
+
+    -- Status operasional event, dipakai untuk laporan.
     status VARCHAR(20) DEFAULT 'Terjadwal'
         CHECK (status IN ('Terjadwal', 'Berlangsung', 'Selesai', 'Dibatalkan')),
+
+    -- Ketersediaan slot seperti yang ditampilkan kalender admin.
+    slot_status VARCHAR(20) NOT NULL DEFAULT 'booked'
+        CHECK (slot_status IN ('booked', 'blocked', 'available')),
+
+    judul_event VARCHAR(150),
+    klien VARCHAR(100),
+    paket VARCHAR(50),
     catatan TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -176,3 +191,8 @@ ON gallery(portfolio_id);
 
 CREATE INDEX IF NOT EXISTS idx_jadwal_tanggal
 ON jadwal(tanggal);
+
+-- Satu booking hanya boleh memiliki satu baris jadwal.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_jadwal_booking
+ON jadwal(booking_id)
+WHERE booking_id IS NOT NULL;
