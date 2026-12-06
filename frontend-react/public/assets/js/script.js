@@ -477,12 +477,42 @@ document.addEventListener('keydown', function(event) {
     });
 
     document.getElementById("confirm-ok").addEventListener("click", function () {
-        document.getElementById("success-name").textContent = document.getElementById("nama").value.trim();
-        document.getElementById("success-event").textContent = document.getElementById("jenis").value;
+        const nama = document.getElementById("nama").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const telepon = document.getElementById("telepon").value.trim();
+        const jenis = document.getElementById("jenis").value;
+        const tanggal = document.getElementById("tanggal").value;
+        const tamu = document.getElementById("tamu").value;
+        const pesan = document.getElementById("pesan").value.trim();
+
+        // Ganti dengan nomor WhatsApp admin Eventify.
+        // Gunakan kode negara 62 tanpa tanda + atau angka 0 di depan.
+        const nomorAdmin = "6281239545082";
+
+        const isiPesan =
+            `Halo Admin Eventify, saya ingin mengajukan permintaan acara.\n\n` +
+            `Nama: ${nama}\n` +
+            `Email: ${email}\n` +
+            `No. WhatsApp: ${telepon}\n` +
+            `Jenis Acara: ${jenis}\n` +
+            `Tanggal Acara: ${tanggal}\n` +
+            `Jumlah Tamu: ${tamu}\n` +
+            `Detail/Pesan: ${pesan || "-"}\n\n` +
+            `Mohon informasi lebih lanjut. Terima kasih.`;
+
+        const linkWhatsApp =
+            `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(isiPesan)}`;
+
+        document.getElementById("success-name").textContent = nama;
+        document.getElementById("success-event").textContent = jenis;
+
         tutup(confirmModal);
+        window.open(linkWhatsApp, "_blank");
+
         successModal.classList.remove("hidden");
         form.reset();
     });
+
 
     document.getElementById("close-success").addEventListener("click", function () {
         tutup(successModal);
