@@ -8,7 +8,7 @@
 --   2. 251401052 | Jhon Piter Situmorang
 --   3. 251401085 | Alfandy Foncesa Simanjorang
 --   4. 251401088 | Humairo Hendrifa
---   5. [251401]  | [isi nama lengkap]
+--   5. 251401139 | Azka Reifan Yusyfa Nasution
 -- ====================================================================================
 -- PETUNJUK
 --   - Minimal 10 query: OVERVIEW minimal 3, komponen lain minimal 1.
@@ -372,6 +372,90 @@ ORDER BY b.tanggal_event ASC;
 -- EVT-041      | Wedding Februari            | Dimas Pratama  | 2027-02-04    | 210         | Dikonfirmasi
 -- EVT-009      | Wedding Celebration         | Azka           | 2027-02-20    | 480         | Dikonfirmasi
 -- EVT-049      | Wedding Intimate Maret      | Azka           | 2027-03-22    | 90          | Menunggu
+
+-- ------------------------------------------------------------------------------------
+-- QUERY 14) BOOKING — DAFTAR PIUTANG / BELUM LUNAS
+-- ------------------------------------------------------------------------------------
+-- JUDUL   : Daftar booking yang belum lunas
+-- MASALAH : Admin perlu daftar booking yang masih punya sisa pembayaran, diurutkan
+--           dari tanggal event terdekat, supaya bisa segera ditagih.
+
+SELECT
+    b.kode_booking,
+    b.nama_event,
+    b.tanggal_event,
+    p.nama AS pelanggan,
+    p.no_telepon,
+    b.total_harga,
+    b.jumlah_dibayar,
+    b.sisa_pembayaran,
+    (b.tanggal_event - CURRENT_DATE) AS sisa_hari
+FROM booking b
+JOIN pelanggan p ON p.id = b.pelanggan_id
+WHERE b.status_pembayaran <> 'Lunas'
+  AND b.status_booking NOT IN ('Selesai', 'Dibatalkan')
+ORDER BY b.tanggal_event ASC;
+
+-- HASIL   :
+--  kode_booking |           nama_event            | tanggal_event |   pelanggan   |  no_telepon  | total_harga | jumlah_dibayar | sisa_pembayaran | sisa_hari
+-- --------------+---------------------------------+---------------+---------------+---------------+-------------+----------------+-----------------+-----------
+--  EVT-012      | Seminar Pendidikan Nasional     | 2026-08-10    | Putri Amelia  | 081234567811 | 35000000.00 |    10000000.00 |     25000000.00 |      -118
+--  EVT-013      | Corporate Gathering Perusahaan  | 2026-08-15    | Rizal Saputra | 081234567812 | 75000000.00 |           0.00 |     75000000.00 |      -113
+--  EVT-014      | Birthday Party Nadia            | 2026-08-20    | Nadia Putri   | 081234567813 | 15000000.00 |     5000000.00 |     10000000.00 |      -108
+--  EVT-016      | Seminar Bisnis Digital          | 2026-09-03    | Carlos        | 081234567801 | 75000000.00 |    25000000.00 |     50000000.00 |       -94
+--  EVT-017      | Ulang Tahun Anak Ceria          | 2026-09-07    | Jhon          | 081234567802 | 15000000.00 |           0.00 |     15000000.00 |       -90
+--  EVT-019      | Pernikahan Adat Batak           | 2026-09-18    | Azka          | 081234567804 | 15000000.00 |     5000000.00 |     10000000.00 |       -79
+--  EVT-020      | Launching Produk Perusahaan     | 2026-09-25    | Humairo       | 081234567805 | 75000000.00 |           0.00 |     75000000.00 |       -72
+--  EVT-022      | Birthday Party Keluarga         | 2026-10-06    | Putri Amelia  | 081234567811 | 15000000.00 |     5000000.00 |     10000000.00 |       -61
+--  EVT-023      | Wedding Celebration             | 2026-10-11    | Rizal Saputra | 081234567812 | 75000000.00 |    25000000.00 |     50000000.00 |       -56
+--  EVT-024      | Gathering Karyawan              | 2026-10-17    | Nadia Putri   | 081234567813 | 35000000.00 |           0.00 |     35000000.00 |       -50
+-- (10 rows)
+-- Catatan: sisa_hari negatif berarti tanggal event sudah lewat, tetapi status booking
+--          belum Selesai. Total keseluruhan ada 31 booking yang belum lunas.
+
+
+-- ------------------------------------------------------------------------------------
+-- QUERY 15) KALENDER — KETERSEDIAAN HARIAN DALAM SATU BULAN
+-- ------------------------------------------------------------------------------------
+-- JUDUL   : Ketersediaan slot harian pada Desember 2026
+-- MASALAH : Admin kalender ingin melihat semua tanggal dalam satu bulan, termasuk
+--           tanggal yang masih kosong, supaya bisa menawarkan slot baru ke klien.
+
+WITH tanggal AS (
+    SELECT generate_series(
+        DATE '2026-12-01',
+        DATE '2026-12-31',
+        INTERVAL '1 day'
+    )::date AS tgl
+)
+SELECT
+    t.tgl,
+    COUNT(j.id) AS jumlah_jadwal,
+    CASE
+        WHEN COUNT(j.id) = 0 THEN 'Kosong'
+        ELSE 'Terisi'
+    END AS status
+FROM tanggal t
+LEFT JOIN jadwal j
+    ON j.tanggal = t.tgl
+GROUP BY t.tgl
+ORDER BY t.tgl;
+
+-- HASIL (10 baris pertama; total 31 baris):
+--  tgl        | jumlah_jadwal | status
+-- ------------+---------------+--------
+--  2026-12-01 |             0 | Kosong
+--  2026-12-02 |             0 | Kosong
+--  2026-12-03 |             0 | Kosong
+--  2026-12-04 |             0 | Kosong
+--  2026-12-05 |             0 | Kosong
+--  2026-12-06 |             0 | Kosong
+--  2026-12-07 |             0 | Kosong
+--  2026-12-08 |             0 | Kosong
+--  2026-12-09 |             0 | Kosong
+--  2026-12-10 |             0 | Kosong
+-- (10 rows)
+-- Catatan: 2026-12-20 dan 2026-12-28 berstatus Terisi (masing-masing 1 jadwal).
 
 -- ====================================================================================
 -- AKHIR FILE
