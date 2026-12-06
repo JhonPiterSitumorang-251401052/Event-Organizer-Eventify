@@ -57,8 +57,8 @@ ON CONFLICT (nama_paket) DO NOTHING;
 -- ------------------------------------------------------------------------------------
 
 INSERT INTO layanan
-(nama_layanan, deskripsi, harga, kategori)
-SELECT data.nama, data.deskripsi, 0, 'Jenis Acara'
+(nama_layanan, deskripsi, harga)
+SELECT data.nama, data.deskripsi, 0
 FROM (
     VALUES
     (
@@ -99,6 +99,14 @@ VALUES
 ('Azka', 'azka@gmail.com', '081234567804', 'Medan'),
 ('Humairo', 'humairo@gmail.com', '081234567805', 'Medan')
 ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO pelanggan (nama, email, no_telepon, alamat)
+VALUES
+('Dimas Pratama', 'dimas@example.com', '081234567810', 'Medan'),
+('Putri Amelia', 'putri@example.com', '081234567811', 'Deli Serdang'),
+('Rizal Saputra', 'rizal@example.com', '081234567812', 'Medan'),
+('Nadia Putri', 'nadia@example.com', '081234567813', 'Binjai'),
+('Fajar Ramadhan', 'fajar@example.com', '081234567814', 'Medan');
 
 SELECT * FROM pelanggan ORDER BY id;
 
@@ -172,15 +180,89 @@ FROM (
 )
 JOIN pelanggan p ON p.nama = v.nama_pelanggan
 JOIN paket pk ON pk.nama_paket = v.nama_paket
--- Dipaksa urut supaya id booking selalu sama dengan urutan EVT-001..EVT-010,
--- sehingga baris di tabel jadwal dan detail_booking tidak tertukar.
-ORDER BY v.kode_booking
 ON CONFLICT (kode_booking) DO NOTHING;
 
-SELECT * FROM booking;
+INSERT INTO booking (
+    kode_booking, pelanggan_id, paket_id,
+    nama_event, kategori_event, tanggal_event,
+    lokasi, jumlah_tamu, total_harga,
+    jumlah_dibayar, sisa_pembayaran,
+    metode_pembayaran, status_pembayaran,
+    status_booking
+)
+VALUES
+-- AGUSTUS 2026
+('EVT-011', 6, 1, 'Wedding Dimas dan Rani', 'Wedding', '2026-08-05', 'Medan', 90, 15000000, 15000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-012', 7, 2, 'Seminar Pendidikan Nasional', 'Seminar', '2026-08-10', 'Deli Serdang', 180, 35000000, 10000000, 25000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-013', 8, 3, 'Corporate Gathering Perusahaan', 'Corporate Event', '2026-08-15', 'Medan', 400, 75000000, 0, 75000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-014', 9, 1, 'Birthday Party Nadia', 'Birthday', '2026-08-20', 'Binjai', 70, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-015', 10, 2, 'Wedding Fajar dan Intan', 'Wedding', '2026-08-25', 'Medan', 220, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+
+-- SEPTEMBER 2026
+('EVT-016', 1, 3, 'Seminar Bisnis Digital', 'Seminar', '2026-09-03', 'Medan', 450, 75000000, 25000000, 50000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-017', 2, 1, 'Ulang Tahun Anak Ceria', 'Birthday', '2026-09-07', 'Deli Serdang', 80, 15000000, 0, 15000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-018', 3, 2, 'Corporate Meeting Tahunan', 'Corporate Event', '2026-09-12', 'Medan', 200, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-019', 4, 1, 'Pernikahan Adat Batak', 'Wedding', '2026-09-18', 'Pematangsiantar', 100, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-020', 5, 3, 'Launching Produk Perusahaan', 'Corporate Event', '2026-09-25', 'Medan', 480, 75000000, 0, 75000000, NULL, 'Belum Dibayar', 'Menunggu'),
+
+-- OKTOBER 2026
+('EVT-021', 6, 2, 'Seminar Teknologi Informasi', 'Seminar', '2026-10-02', 'Medan', 230, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-022', 7, 1, 'Birthday Party Keluarga', 'Birthday', '2026-10-06', 'Binjai', 60, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-023', 8, 3, 'Wedding Celebration', 'Wedding', '2026-10-11', 'Berastagi', 450, 75000000, 25000000, 50000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-024', 9, 2, 'Gathering Karyawan', 'Corporate Event', '2026-10-17', 'Deli Serdang', 210, 35000000, 0, 35000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-025', 10, 1, 'Seminar Kewirausahaan', 'Seminar', '2026-10-23', 'Medan', 95, 15000000, 15000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+
+-- NOVEMBER 2026
+('EVT-026', 1, 2, 'Pernikahan Rizky dan Aulia', 'Wedding', '2026-11-04', 'Medan', 200, 35000000, 10000000, 25000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-027', 2, 3, 'Seminar Nasional Ekonomi', 'Seminar', '2026-11-08', 'Deli Serdang', 400, 75000000, 75000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-028', 3, 1, 'Birthday Party Tema Laut', 'Birthday', '2026-11-13', 'Medan', 75, 15000000, 0, 15000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-029', 4, 2, 'Corporate Anniversary', 'Corporate Event', '2026-11-19', 'Medan', 240, 35000000, 5000000, 30000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-030', 5, 3, 'Wedding Exclusive', 'Wedding', '2026-11-26', 'Berastagi', 500, 75000000, 75000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+
+-- DESEMBER 2026
+('EVT-031', 6, 1, 'Ulang Tahun Akhir Tahun', 'Birthday', '2026-12-03', 'Medan', 85, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-032', 7, 2, 'Seminar Akhir Tahun', 'Seminar', '2026-12-07', 'Deli Serdang', 220, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-033', 8, 3, 'Corporate Year End Gathering', 'Corporate Event', '2026-12-12', 'Medan', 450, 75000000, 25000000, 50000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-034', 9, 1, 'Wedding Desember', 'Wedding', '2026-12-18', 'Binjai', 95, 15000000, 0, 15000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-035', 10, 2, 'Birthday Celebration', 'Birthday', '2026-12-27', 'Medan', 200, 35000000, 10000000, 25000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+
+-- JANUARI 2027
+('EVT-036', 1, 3, 'New Year Corporate Event', 'Corporate Event', '2027-01-05', 'Medan', 420, 75000000, 75000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-037', 2, 1, 'Birthday Party Januari', 'Birthday', '2027-01-09', 'Deli Serdang', 70, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-038', 3, 2, 'Seminar Pengembangan Karier', 'Seminar', '2027-01-14', 'Medan', 190, 35000000, 0, 35000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-039', 4, 3, 'Wedding Garden Party', 'Wedding', '2027-01-20', 'Berastagi', 470, 75000000, 25000000, 50000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-040', 5, 1, 'Corporate Team Gathering', 'Corporate Event', '2027-01-28', 'Medan', 90, 15000000, 15000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+
+-- FEBRUARI 2027
+('EVT-041', 6, 2, 'Wedding Februari', 'Wedding', '2027-02-04', 'Medan', 210, 35000000, 10000000, 25000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-042', 7, 3, 'Seminar Internasional', 'Seminar', '2027-02-09', 'Deli Serdang', 480, 75000000, 75000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-043', 8, 1, 'Birthday Surprise', 'Birthday', '2027-02-15', 'Binjai', 80, 15000000, 0, 15000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-044', 9, 2, 'Corporate Product Launching', 'Corporate Event', '2027-02-21', 'Medan', 230, 35000000, 5000000, 30000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-045', 10, 3, 'Wedding Grand Celebration', 'Wedding', '2027-02-27', 'Berastagi', 490, 75000000, 75000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+
+-- MARET 2027
+('EVT-046', 1, 1, 'Birthday Party Maret', 'Birthday', '2027-03-04', 'Medan', 65, 15000000, 5000000, 10000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-047', 2, 2, 'Seminar Digital Marketing', 'Seminar', '2027-03-10', 'Deli Serdang', 200, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai'),
+('EVT-048', 3, 3, 'Corporate Annual Meeting', 'Corporate Event', '2027-03-16', 'Medan', 450, 75000000, 25000000, 50000000, 'Transfer', 'DP', 'Dikonfirmasi'),
+('EVT-049', 4, 1, 'Wedding Intimate Maret', 'Wedding', '2027-03-22', 'Binjai', 90, 15000000, 0, 15000000, NULL, 'Belum Dibayar', 'Menunggu'),
+('EVT-050', 5, 2, 'Corporate Appreciation Night', 'Corporate Event', '2027-03-29', 'Medan', 240, 35000000, 35000000, 0, 'Transfer', 'Lunas', 'Selesai');
 
 SELECT COUNT(*) AS total_booking
 FROM booking;
+
+SELECT
+    TO_CHAR(tanggal_event, 'YYYY-MM') AS bulan,
+    COUNT(*) AS jumlah_booking
+FROM booking
+GROUP BY TO_CHAR(tanggal_event, 'YYYY-MM')
+ORDER BY bulan;
+
+SELECT
+    status_booking,
+    COUNT(*) AS jumlah_booking
+FROM booking
+GROUP BY status_booking
+ORDER BY status_booking;
 
 -- ------------------------------------------------------------------------------------
 -- 5. DATA JADWAL EVENTIFY
@@ -193,56 +275,19 @@ INSERT INTO jadwal (
     waktu_selesai,
     lokasi,
     status,
-    slot_status,
-    judul_event,
-    klien,
-    paket,
     catatan
 )
-SELECT
-    b.id,
-    b.tanggal_event,
-    v.waktu_mulai::time,
-    v.waktu_selesai::time,
-    b.lokasi,
-    v.status_operasional,
-    'booked',
-    b.nama_event,
-    p.nama,
-    pk.nama_paket,
-    v.catatan
-FROM (
-    VALUES
-    (1,  '08:00', '17:00', 'Selesai',   'Persiapan dan pelaksanaan pernikahan'),
-    (2,  '08:00', '16:00', 'Selesai',   'Persiapan seminar teknologi'),
-    (3,  '09:00', '18:00', 'Selesai',   'Persiapan corporate gathering'),
-    (4,  '09:00', '17:00', 'Terjadwal', 'Persiapan ulang tahun'),
-    (5,  '08:00', '17:00', 'Terjadwal', 'Persiapan pernikahan keluarga'),
-    (6,  '09:00', '18:00', 'Terjadwal', 'Persiapan company anniversary'),
-    (7,  '10:00', '17:00', 'Terjadwal', 'Persiapan birthday party'),
-    (8,  '08:00', '16:00', 'Terjadwal', 'Persiapan seminar pendidikan'),
-    (9,  '08:00', '18:00', 'Terjadwal', 'Persiapan wedding celebration'),
-    (10, '09:00', '15:00', 'Terjadwal', 'Persiapan corporate meeting')
-) AS v(booking_id, waktu_mulai, waktu_selesai, status_operasional, catatan)
-JOIN booking b ON b.id = v.booking_id
-JOIN pelanggan p ON p.id = b.pelanggan_id
-JOIN paket pk ON pk.id = b.paket_id
-WHERE NOT EXISTS (
-    SELECT 1 FROM jadwal j WHERE j.booking_id = v.booking_id
-);
-
--- Contoh slot yang diblokir admin (tidak terikat pada booking tertentu).
-INSERT INTO jadwal
-    (tanggal, waktu_mulai, waktu_selesai, lokasi, status, slot_status,
-     judul_event, klien, paket, catatan)
-SELECT
-    DATE '2026-12-24', '08:00', '22:00', 'Grand Ballroom Medan', 'Terjadwal', 'blocked',
-    'Venue dikunci untuk perawatan berkala', '-', '-',
-    'Venue tidak dapat digunakan pada tanggal tersebut.'
-WHERE NOT EXISTS (
-    SELECT 1 FROM jadwal j
-    WHERE j.tanggal = DATE '2026-12-24' AND j.slot_status = 'blocked'
-);
+VALUES
+(1, '2026-02-14', '08:00', '17:00', 'Medan', 'Selesai', 'Persiapan dan pelaksanaan pernikahan'),
+(2, '2026-03-20', '08:00', '16:00', 'Deli Serdang', 'Selesai', 'Persiapan seminar teknologi'),
+(3, '2026-04-10', '09:00', '18:00', 'Medan', 'Selesai', 'Persiapan corporate gathering'),
+(4, '2026-12-20', '09:00', '17:00', 'Medan', 'Terjadwal', 'Persiapan ulang tahun'),
+(5, '2026-12-28', '08:00', '17:00', 'Deli Serdang', 'Terjadwal', 'Persiapan pernikahan keluarga'),
+(6, '2027-01-15', '09:00', '18:00', 'Medan', 'Terjadwal', 'Persiapan company anniversary'),
+(7, '2027-01-25', '10:00', '17:00', 'Medan', 'Terjadwal', 'Persiapan birthday party'),
+(8, '2027-02-10', '08:00', '16:00', 'Deli Serdang', 'Terjadwal', 'Persiapan seminar pendidikan'),
+(9, '2027-02-20', '08:00', '18:00', 'Medan', 'Terjadwal', 'Persiapan wedding celebration'),
+(10, '2027-03-05', '09:00', '15:00', 'Medan', 'Terjadwal', 'Persiapan corporate meeting');
 
 SELECT * FROM jadwal
 ORDER BY id;
@@ -251,12 +296,12 @@ ORDER BY id;
 -- 6. DATA LAYANAN TAMBAHAN EVENTIFY
 -- ------------------------------------------------------------------------------------
 
-INSERT INTO layanan (nama_layanan, deskripsi, harga, kategori, aktif)
+INSERT INTO layanan (nama_layanan, deskripsi, harga, aktif)
 VALUES
-('Dekorasi Tambahan', 'Dekorasi tambahan sesuai tema acara', 3000000, 'Layanan Pendukung', TRUE),
-('Dokumentasi Foto dan Video', 'Jasa dokumentasi foto dan video acara', 2500000, 'Layanan Pendukung', TRUE),
-('Sound System Tambahan', 'Peralatan audio tambahan untuk acara', 1500000, 'Layanan Pendukung', TRUE),
-('Catering Tambahan', 'Layanan konsumsi tambahan untuk tamu', 5000000, 'Layanan Pendukung', TRUE);
+('Dekorasi Tambahan', 'Dekorasi tambahan sesuai tema acara', 3000000, TRUE),
+('Dokumentasi Foto dan Video', 'Jasa dokumentasi foto dan video acara', 2500000, TRUE),
+('Sound System Tambahan', 'Peralatan audio tambahan untuk acara', 1500000, TRUE),
+('Catering Tambahan', 'Layanan konsumsi tambahan untuk tamu', 5000000, TRUE);
 
 SELECT id, nama_layanan, harga
 FROM layanan
@@ -432,16 +477,6 @@ VALUES
     TRUE
 );
 
--- Isi nama paket portofolio berdasarkan jumlah tamu, supaya halaman
--- Portofolio admin tidak menampilkan "Paket -".
-UPDATE portfolio
-SET nama_paket = CASE
-    WHEN jumlah_tamu <= 100 THEN 'Basic'
-    WHEN jumlah_tamu <= 250 THEN 'Premium'
-    ELSE 'Exclusive'
-END
-WHERE nama_paket IS NULL;
-
 -- ------------------------------------------------------------------------------------
 -- 9. DATA GALLERY EVENTIFY
 -- ------------------------------------------------------------------------------------
@@ -496,19 +531,3 @@ UNION ALL
 SELECT 'portfolio', COUNT(*) FROM portfolio
 UNION ALL
 SELECT 'gallery', COUNT(*) FROM gallery;
--- ------------------------------------------------------------------------------------
--- 10. DATA ADMIN EVENTIFY
--- ------------------------------------------------------------------------------------
--- Password semua akun: admin123 (disimpan sebagai hash bcrypt).
--- Dipakai oleh POST /api/auth/login pada backend.
-
-INSERT INTO admin (nama, email, password)
-VALUES
-('Carlos Annacondia Meliala', 'carlos@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
-('Jhon Piter Situmorang', 'jhon@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
-('Alfandy Foncesa Simanjorang', 'alfandy@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
-('Humairo Hendrifa', 'humairo@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC'),
-('Admin Eventify', 'admin@eventify.id', '$2b$10$8FVGMICowKhodLnkBBXkTe5axGrYapdTX28fv6Z5vmnRIkl7dVFhC')
-ON CONFLICT (email) DO NOTHING;
-
-SELECT id, nama, email FROM admin ORDER BY id;
