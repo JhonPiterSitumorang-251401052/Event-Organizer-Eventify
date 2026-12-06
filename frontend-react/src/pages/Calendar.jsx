@@ -1,26 +1,20 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import {
   createSchedule,
   deleteSchedule,
   fetchSchedules,
+  fetchBookings,
   updateSchedule,
 } from '../services/scheduleService'
 import Navbar from '../components/Navbar'
 
 const DAYS_HEADER = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
+
 const MONTH_NAMES = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
+  'Januari', 'Februari', 'Maret', 'April',
+  'Mei', 'Juni', 'Juli', 'Agustus',
+  'September', 'Oktober', 'November', 'Desember',
 ]
 
 function formatDateKey(year, monthIndex, day) {
@@ -29,32 +23,61 @@ function formatDateKey(year, monthIndex, day) {
   return `${year}-${mm}-${dd}`
 }
 
+function getTodayKey() {
+  const today = new Date()
+  return formatDateKey(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  )
+}
+
+const EMPTY_FORM = {
+  booking_id: '',
+  status: 'Terjadwal',
+  catatan: '',
+}
+
 function Calendar({ adminUser, onLogout, onNavigate }) {
-  const [currentDate, setCurrentDate] = useState(() => new Date(2026, 11, 1))
+  const today = getTodayKey()
+
+  const [currentDate, setCurrentDate] = useState(() => new Date())
   const [schedules, setSchedules] = useState([])
-  const [selectedDate, setSelectedDate] = useState('2026-12-05')
+  const [bookings, setBookings] = useState([])
+  const [selectedDate, setSelectedDate] = useState(today)
   const [editingId, setEditingId] = useState(null)
-  const [formState, setFormState] = useState({
-    status: 'booked',
-    judul_event: '',
-    klien: '',
-    paket: 'Basic',
-    catatan: '',
-  })
+  const [formState, setFormState] = useState(EMPTY_FORM)
   const [feedback, setFeedback] = useState('')
   const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     let active = true
-    async function load() {
-      setLoading(true)
-      const data = await fetchSchedules()
-      if (active) {
-        setSchedules(data)
-        setLoading(false)
+
+    async function loadData() {
+      try {
+        setLoading(true)
+
+        const [scheduleData, bookingData] = await Promise.all([
+          fetchSchedules(),
+          fetchBookings(),
+        ])
+
+        if (active) {
+          setSchedules(scheduleData)
+          setBookings(bookingData)
+        }
+      } catch (error) {
+        if (active) {
+          setFeedback(error.message || 'Gagal memuat data kalender.')
+        }
+      } finally {
+        if (active) setLoading(false)
       }
     }
-    load()
+
+    loadData()
+
     return () => {
       active = false
     }
@@ -65,34 +88,40 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
 
   const schedulesByDate = useMemo(() => {
     const map = {}
+
     for (const item of schedules) {
       if (!item.tanggal) continue
-      if (!map[item.tanggal]) map[item.tanggal] = []
+
+      if (!map[item.tanggal]) {
+        map[item.tanggal] = []
+      }
+
       map[item.tanggal].push(item)
     }
+
     return map
   }, [schedules])
 
   const calendarCells = useMemo(() => {
-    const firstDayOfWeek = new Date(year, month, 1).getDay()
-    const totalDaysInMonth = new Date(year, month + 1, 0).getDate()
+    const firstDay = new Date(year, month, 1).getDay()
+    const totalDays = new Date(year, month + 1, 0).getDate()
     const cells = []
 
-    for (let i = 0; i < firstDayOfWeek; i++) {
+    for (let i = 0; i < firstDay; i++) {
       cells.push({ type: 'empty', key: `empty-${i}` })
     }
 
-    for (let day = 1; day <= totalDaysInMonth; day++) {
+    for (let day = 1; day <= totalDays; day++) {
       const dateKey = formatDateKey(year, month, day)
       const items = schedulesByDate[dateKey] || []
-      const isOccupied = items.some((it) => it.status === 'booked' || it.status === 'blocked')
+
       cells.push({
         type: 'day',
         key: dateKey,
         day,
         dateKey,
         items,
-        isOccupied,
+        isOccupied: items.length > 0,
       })
     }
 
@@ -100,98 +129,126 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
   }, [year, month, schedulesByDate])
 
   const monthSummary = useMemo(() => {
-    const totalDaysInMonth = new Date(year, month + 1, 0).getDate()
+    const totalDays = new Date(year, month + 1, 0).getDate()
     let occupiedDays = 0
-    for (let day = 1; day <= totalDaysInMonth; day++) {
+
+    for (let day = 1; day <= totalDays; day++) {
       const key = formatDateKey(year, month, day)
-      const items = schedulesByDate[key] || []
-      if (items.some((it) => it.status === 'booked' || it.status === 'blocked')) {
-        occupiedDays += 1
+
+      if ((schedulesByDate[key] || []).length > 0) {
+        occupiedDays++
       }
     }
+
     return {
       occupiedDays,
-      availableDays: totalDaysInMonth - occupiedDays,
+      availableDays: totalDays - occupiedDays,
     }
   }, [year, month, schedulesByDate])
 
-  const resetFormForDate = (dateKey) => {
+  const selectedDateSchedules = schedulesByDate[selectedDate] || []
+
+  // Booking yang belum memiliki jadwal.
+  // Booking yang sedang diedit tetap ditampilkan.
+  const availableBookings = bookings.filter((booking) => {
+    return !schedules.some((schedule) => {
+      return (
+        Number(schedule.booking_id) === Number(booking.id) &&
+        schedule.id !== editingId
+      )
+    })
+  })
+
+  function resetFormForDate(dateKey) {
     setSelectedDate(dateKey)
     setEditingId(null)
-    setFormState({
-      status: 'booked',
-      judul_event: '',
-      klien: '',
-      paket: 'Basic',
-      catatan: '',
-    })
+    setFormState({ ...EMPTY_FORM })
     setFeedback('')
   }
 
-  const handleSelectScheduleToEdit = (item) => {
+  function handleSelectScheduleToEdit(item) {
     setSelectedDate(item.tanggal)
     setEditingId(item.id)
+
     setFormState({
-      status: item.status || 'booked',
-      judul_event: item.judul_event || '',
-      klien: item.klien || '',
-      paket: item.paket || 'Basic',
+      booking_id: String(item.booking_id || ''),
+      status: item.status || 'Terjadwal',
       catatan: item.catatan || '',
     })
+
     setFeedback('')
   }
 
-  const handleFormSubmit = async (e) => {
+  async function handleFormSubmit(e) {
     e.preventDefault()
+
+    if (!formState.booking_id) {
+      setFeedback('Silakan pilih booking terlebih dahulu.')
+      return
+    }
+
     const payload = {
+      booking_id: Number(formState.booking_id),
       tanggal: selectedDate,
       status: formState.status,
-      judul_event: formState.judul_event.trim() || 'Jadwal Event',
-      klien: formState.klien.trim() || '-',
-      paket: formState.paket,
       catatan: formState.catatan.trim(),
     }
 
-    if (editingId !== null) {
-      const next = await updateSchedule(editingId, payload)
-      setSchedules(next)
-      setFeedback('Jadwal berhasil diperbarui.')
+    try {
+      setSaving(true)
+      setFeedback('')
+
+      if (editingId !== null) {
+        const updated = await updateSchedule(editingId, payload)
+
+        setSchedules((previous) =>
+          previous.map((item) =>
+            item.id === editingId ? updated : item
+          )
+        )
+
+        setFeedback('Jadwal berhasil diperbarui.')
+      } else {
+        const created = await createSchedule(payload)
+
+        setSchedules((previous) => [...previous, created])
+
+        setFeedback('Jadwal baru berhasil ditambahkan.')
+      }
+
       setEditingId(null)
-    } else {
-      const next = await createSchedule(payload)
-      setSchedules(next)
-      setFeedback('Jadwal baru berhasil ditambahkan ke kalender.')
+      setFormState({ ...EMPTY_FORM })
+    } catch (error) {
+      setFeedback(error.message || 'Gagal menyimpan jadwal.')
+    } finally {
+      setSaving(false)
     }
-
-    setFormState({
-      status: 'booked',
-      judul_event: '',
-      klien: '',
-      paket: 'Basic',
-      catatan: '',
-    })
   }
 
-  const handleSetAvailable = async (item) => {
-    const next = await updateSchedule(item.id, {
-      ...item,
-      status: 'available',
-      catatan: item.catatan || 'Ditandai kosong / tersedia oleh admin',
-    })
-    setSchedules(next)
-    setFeedback(`Tanggal ${item.tanggal} ditandai kosong (tersedia).`)
-  }
+  async function handleDelete(id) {
+    const confirmed = window.confirm(
+      'Apakah kamu yakin ingin menghapus jadwal ini?'
+    )
 
-  const handleDelete = async (id) => {
-    const next = await deleteSchedule(id)
-    setSchedules(next)
-    if (editingId === id) {
-      setEditingId(null)
+    if (!confirmed) return
+
+    try {
+      await deleteSchedule(id)
+
+      setSchedules((previous) =>
+        previous.filter((item) => item.id !== id)
+      )
+
+      if (editingId === id) {
+        setEditingId(null)
+        setFormState({ ...EMPTY_FORM })
+      }
+
+      setFeedback('Jadwal berhasil dihapus.')
+    } catch (error) {
+      setFeedback(error.message || 'Gagal menghapus jadwal.')
     }
-    setFeedback('Data jadwal dihapus.')
   }
-
-  const selectedDateSchedules = schedulesByDate[selectedDate] || []
 
   return (
     <div className="admin-calendar-page">
@@ -209,16 +266,22 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
             <h2>
               {MONTH_NAMES[month]} {year}
             </h2>
+
             <div className="month-controls">
               <button
                 type="button"
-                onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
+                onClick={() =>
+                  setCurrentDate(new Date(year, month - 1, 1))
+                }
               >
                 Bulan Lalu
               </button>
+
               <button
                 type="button"
-                onClick={() => setCurrentDate(new Date(year, month + 1, 1))}
+                onClick={() =>
+                  setCurrentDate(new Date(year, month + 1, 1))
+                }
               >
                 Bulan Depan
               </button>
@@ -229,8 +292,9 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
             <span className="status-pill status-available">
               Kosong / Tersedia: {monthSummary.availableDays} hari
             </span>
+
             <span className="status-pill status-booked">
-              Terbooking / Diblokir: {monthSummary.occupiedDays} hari
+              Terbooking: {monthSummary.occupiedDays} hari
             </span>
           </div>
 
@@ -238,38 +302,55 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
             <p>Memuat jadwal...</p>
           ) : (
             <div className="calendar-grid">
-              {DAYS_HEADER.map((d) => (
-                <div key={d} className="calendar-day-header">
-                  {d}
+              {DAYS_HEADER.map((day) => (
+                <div key={day} className="calendar-day-header">
+                  {day}
                 </div>
               ))}
 
               {calendarCells.map((cell) => {
                 if (cell.type === 'empty') {
-                  return <div key={cell.key} className="calendar-cell empty-cell" />
+                  return (
+                    <div
+                      key={cell.key}
+                      className="calendar-cell empty-cell"
+                    />
+                  )
                 }
 
                 const isSelected = cell.dateKey === selectedDate
-                const cellStatusClass = cell.isOccupied ? 'cell-booked' : 'cell-available'
+
+                const cellStatusClass = cell.isOccupied
+                  ? 'cell-booked'
+                  : 'cell-available'
 
                 return (
                   <button
                     key={cell.key}
                     type="button"
-                    className={`calendar-cell ${cellStatusClass} ${isSelected ? 'cell-selected' : ''}`}
+                    className={`calendar-cell ${cellStatusClass} ${
+                      isSelected ? 'cell-selected' : ''
+                    }`}
                     onClick={() => resetFormForDate(cell.dateKey)}
                   >
                     <div className="cell-top">
-                      <span className="cell-date-num">{cell.day}</span>
+                      <span className="cell-date-num">
+                        {cell.day}
+                      </span>
+
                       <span className="cell-tag">
                         {cell.isOccupied ? 'Terbooking' : 'Kosong'}
                       </span>
                     </div>
+
                     {cell.items.length > 0 && (
                       <div className="cell-events">
-                        {cell.items.slice(0, 2).map((ev) => (
-                          <div key={ev.id} className="cell-event-preview">
-                            {ev.judul_event}
+                        {cell.items.slice(0, 2).map((event) => (
+                          <div
+                            key={event.id}
+                            className="cell-event-preview"
+                          >
+                            {event.judul_event}
                           </div>
                         ))}
                       </div>
@@ -284,33 +365,58 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
         <aside className="schedule-panel">
           <h3>Kelola Jadwal: {selectedDate}</h3>
 
-          {feedback && <p className="info-text">{feedback}</p>}
+          {feedback && (
+            <p className="info-text">{feedback}</p>
+          )}
 
           <div className="day-schedule-list">
             <h4>Daftar Jadwal di Tanggal Ini</h4>
+
             {selectedDateSchedules.length === 0 ? (
               <p className="empty-hint">
-                Tanggal ini masih <strong>Kosong (Tersedia)</strong>. Isi form di bawah untuk mem-booking atau memblokir jadwal.
+                Tanggal ini masih{' '}
+                <strong>Kosong (Tersedia)</strong>.
+                Pilih booking untuk menambahkan jadwal.
               </p>
             ) : (
               selectedDateSchedules.map((item) => (
                 <div key={item.id} className="schedule-item">
                   <div className="schedule-item-head">
                     <strong>{item.judul_event}</strong>
-                    <span className={`badge-${item.status}`}>{item.status}</span>
+
+                    <span className={`badge-${item.status}`}>
+                      {item.status}
+                    </span>
                   </div>
-                  <p>Klien: {item.klien} | Paket: {item.paket}</p>
-                  {item.catatan && <p className="schedule-note">Catatan: {item.catatan}</p>}
+
+                  <p>
+                    Klien: {item.klien} | Paket: {item.paket}
+                  </p>
+
+                  {item.lokasi && (
+                    <p>Lokasi: {item.lokasi}</p>
+                  )}
+
+                  {item.catatan && (
+                    <p className="schedule-note">
+                      Catatan: {item.catatan}
+                    </p>
+                  )}
+
                   <div className="schedule-actions">
-                    <button type="button" onClick={() => handleSelectScheduleToEdit(item)}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSelectScheduleToEdit(item)
+                      }
+                    >
                       Edit
                     </button>
-                    {item.status !== 'available' && (
-                      <button type="button" onClick={() => handleSetAvailable(item)}>
-                        Kosongkan
-                      </button>
-                    )}
-                    <button type="button" onClick={() => handleDelete(item.id)}>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(item.id)}
+                    >
                       Hapus
                     </button>
                   </div>
@@ -321,96 +427,121 @@ function Calendar({ adminUser, onLogout, onNavigate }) {
 
           <hr />
 
-          <form onSubmit={handleFormSubmit} className="schedule-form">
-            <h4>{editingId !== null ? 'Edit Jadwal' : 'Tambah / Modifikasi Jadwal'}</h4>
+          <form
+            onSubmit={handleFormSubmit}
+            className="schedule-form"
+          >
+            <h4>
+              {editingId !== null
+                ? 'Edit Jadwal'
+                : 'Tambah Jadwal'}
+            </h4>
 
             <div className="form-group">
               <label htmlFor="sched-date">Tanggal</label>
+
               <input
                 id="sched-date"
                 type="date"
                 value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
+                onChange={(e) =>
+                  setSelectedDate(e.target.value)
+                }
                 required
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="sched-status">Status Ketersediaan</label>
+              <label htmlFor="sched-booking">
+                Pilih Booking
+              </label>
+
+              <select
+                id="sched-booking"
+                value={formState.booking_id}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    booking_id: e.target.value,
+                  })
+                }
+                required
+              >
+                <option value="">-- Pilih Booking --</option>
+
+                {availableBookings.map((booking) => (
+                  <option
+                    key={booking.id}
+                    value={booking.id}
+                  >
+                    {booking.kode_booking} - {booking.nama_event}
+                    {' | '}
+                    {booking.pelanggan}
+                  </option>
+                ))}
+              </select>
+
+              {availableBookings.length === 0 && (
+                <small>
+                  Tidak ada booking lain yang tersedia untuk
+                  dijadwalkan.
+                </small>
+              )}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="sched-status">Status Jadwal</label>
+
               <select
                 id="sched-status"
                 value={formState.status}
-                onChange={(e) => setFormState({ ...formState, status: e.target.value })}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    status: e.target.value,
+                  })
+                }
               >
-                <option value="booked">Terbooking (booked)</option>
-                <option value="blocked">Diblokir Admin (blocked)</option>
-                <option value="available">Kosong / Tersedia (available)</option>
-              </select>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="sched-title">Nama Event / Keterangan</label>
-              <input
-                id="sched-title"
-                type="text"
-                placeholder="Contoh: Akad & Resepsi Andi"
-                value={formState.judul_event}
-                onChange={(e) => setFormState({ ...formState, judul_event: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="sched-client">Nama Klien</label>
-              <input
-                id="sched-client"
-                type="text"
-                placeholder="Nama klien / pemesan"
-                value={formState.klien}
-                onChange={(e) => setFormState({ ...formState, klien: e.target.value })}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="sched-package">Paket</label>
-              <select
-                id="sched-package"
-                value={formState.paket}
-                onChange={(e) => setFormState({ ...formState, paket: e.target.value })}
-              >
-                <option value="Basic">Basic</option>
-                <option value="Premium">Premium</option>
-                <option value="Exclusive">Exclusive</option>
+                <option value="Terjadwal">Terjadwal</option>
+                <option value="Selesai">Selesai</option>
               </select>
             </div>
 
             <div className="form-group">
               <label htmlFor="sched-note">Catatan</label>
+
               <input
                 id="sched-note"
                 type="text"
                 placeholder="Catatan tambahan admin"
                 value={formState.catatan}
-                onChange={(e) => setFormState({ ...formState, catatan: e.target.value })}
+                onChange={(e) =>
+                  setFormState({
+                    ...formState,
+                    catatan: e.target.value,
+                  })
+                }
               />
             </div>
 
             <div className="form-submit-row">
-              <button type="submit">
-                {editingId !== null ? 'Simpan Perubahan' : 'Simpan Jadwal'}
+              <button
+                type="submit"
+                disabled={saving || loading}
+              >
+                {saving
+                  ? 'Menyimpan...'
+                  : editingId !== null
+                    ? 'Simpan Perubahan'
+                    : 'Simpan Jadwal'}
               </button>
+
               {editingId !== null && (
                 <button
                   type="button"
                   onClick={() => {
                     setEditingId(null)
-                    setFormState({
-                      status: 'booked',
-                      judul_event: '',
-                      klien: '',
-                      paket: 'Basic',
-                      catatan: '',
-                    })
+                    setFormState({ ...EMPTY_FORM })
                   }}
                 >
                   Batal Edit

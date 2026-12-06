@@ -1,45 +1,58 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  deleteSchedule,
-  fetchSchedules,
-  updateSchedule,
-} from '../services/scheduleService'
+import { fetchBookings } from '../services/scheduleService'
 import Navbar from '../components/Navbar'
 
 function Booking({ adminUser, onLogout, onNavigate }) {
-  const [schedules, setSchedules] = useState([])
+  const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
-  const [feedback, setFeedback] = useState('')
 
   useEffect(() => {
-    async function loadSchedules() {
-      const data = await fetchSchedules()
-      setSchedules(data)
-      setLoading(false)
+    async function loadBookings() {
+      try {
+        const data = await fetchBookings()
+        setBookings(data)
+      } catch (err) {
+        setError(err.message || 'Gagal memuat data booking.')
+      } finally {
+        setLoading(false)
+      }
     }
 
-    loadSchedules()
+    loadBookings()
   }, [])
 
-  const filteredSchedules = useMemo(() => {
-    return schedules
+  const filteredBookings = useMemo(() => {
+    return bookings
       .filter((item) => {
         const keyword = search.toLowerCase()
 
         const matchesSearch =
-          (item.judul_event || '').toLowerCase().includes(keyword) ||
-          (item.klien || '').toLowerCase().includes(keyword) ||
+          (item.kode_booking || '').toLowerCase().includes(keyword) ||
+          (item.nama_event || '').toLowerCase().includes(keyword) ||
+          (item.pelanggan || '').toLowerCase().includes(keyword) ||
           (item.tanggal || '').includes(keyword)
 
         const matchesStatus =
-          statusFilter === 'all' || item.status === statusFilter
+          statusFilter === 'all' ||
+          item.status_booking === statusFilter
 
         return matchesSearch && matchesStatus
       })
-      .sort((a, b) => (a.tanggal || '').localeCompare(b.tanggal || ''))
-  }, [schedules, search, statusFilter])
+      .sort((a, b) =>
+        (a.tanggal || '').localeCompare(b.tanggal || '')
+      )
+  }, [bookings, search, statusFilter])
+
+  const bookingStatuses = useMemo(() => {
+    return [...new Set(
+      bookings
+        .map((item) => item.status_booking)
+        .filter(Boolean)
+    )]
+  }, [bookings])
 
   const formatDate = (date) => {
     if (!date) return '-'
@@ -51,31 +64,12 @@ function Booking({ adminUser, onLogout, onNavigate }) {
     })
   }
 
-  const getStatusLabel = (status) => {
-    const labels = {
-      booked: 'Terbooking',
-      blocked: 'Diblokir',
-      available: 'Tersedia',
-    }
-
-    return labels[status] || status
-  }
-
-  const handleSetAvailable = async (item) => {
-    const next = await updateSchedule(item.id, {
-      ...item,
-      status: 'available',
-      catatan: item.catatan || 'Ditandai tersedia oleh admin',
-    })
-
-    setSchedules(next)
-    setFeedback('Jadwal berhasil ditandai tersedia.')
-  }
-
-  const handleDelete = async (id) => {
-    const next = await deleteSchedule(id)
-    setSchedules(next)
-    setFeedback('Data jadwal berhasil dihapus.')
+  const formatRupiah = (amount) => {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(Number(amount) || 0)
   }
 
   return (
@@ -92,8 +86,9 @@ function Booking({ adminUser, onLogout, onNavigate }) {
         <div className="admin-page-heading">
           <div>
             <h2>Data Booking</h2>
-            <p>Kelola dan pantau data pemesanan jadwal event.</p>
+            <p>Kelola dan pantau data pemesanan event pelanggan.</p>
           </div>
+
           <button
             className="admin-primary-button"
             onClick={() => onNavigate('calendar')}
@@ -102,13 +97,11 @@ function Booking({ adminUser, onLogout, onNavigate }) {
           </button>
         </div>
 
-        {feedback && <p className="info-text">{feedback}</p>}
-
         <section className="booking-panel">
           <div className="booking-toolbar">
             <input
               type="text"
-              placeholder="Cari nama event, klien, atau tanggal..."
+              placeholder="Cari kode booking, event, pelanggan, atau tanggal..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -118,71 +111,73 @@ function Booking({ adminUser, onLogout, onNavigate }) {
               onChange={(e) => setStatusFilter(e.target.value)}
             >
               <option value="all">Semua Status</option>
-              <option value="booked">Terbooking</option>
-              <option value="blocked">Diblokir</option>
-              <option value="available">Tersedia</option>
+
+              {bookingStatuses.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
             </select>
           </div>
 
           {loading ? (
             <p>Memuat data booking...</p>
-          ) : filteredSchedules.length === 0 ? (
+          ) : error ? (
+            <p className="admin-empty-state">{error}</p>
+          ) : filteredBookings.length === 0 ? (
             <p className="admin-empty-state">
-              Tidak ada data jadwal yang sesuai.
+              Tidak ada data booking yang sesuai.
             </p>
           ) : (
             <div className="admin-table-wrapper">
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>Tanggal</th>
+                    <th>Kode Booking</th>
+                    <th>Tanggal Event</th>
                     <th>Nama Event</th>
-                    <th>Klien</th>
+                    <th>Pelanggan</th>
                     <th>Paket</th>
-                    <th>Status</th>
-                    <th>Catatan</th>
-                    <th>Aksi</th>
+                    <th>Total Harga</th>
+                    <th>Dibayar</th>
+                    <th>Sisa Pembayaran</th>
+                    <th>Status Booking</th>
+                    <th>Status Pembayaran</th>
                   </tr>
                 </thead>
 
                 <tbody>
-                  {filteredSchedules.map((item) => (
+                  {filteredBookings.map((item) => (
                     <tr key={item.id}>
+                      <td>{item.kode_booking || '-'}</td>
                       <td>{formatDate(item.tanggal)}</td>
-                      <td>{item.judul_event || '-'}</td>
-                      <td>{item.klien || '-'}</td>
+                      <td>{item.nama_event || '-'}</td>
+                      <td>{item.pelanggan || '-'}</td>
                       <td>{item.paket || '-'}</td>
+                      <td>{formatRupiah(item.total_harga)}</td>
+                      <td>{formatRupiah(item.jumlah_dibayar)}</td>
+                      <td>{formatRupiah(item.sisa_pembayaran)}</td>
                       <td>
-                        <span className={`booking-status status-${item.status}`}>
-                          {getStatusLabel(item.status)}
+                        <span className="booking-status">
+                          {item.status_booking || '-'}
                         </span>
                       </td>
-                      <td>{item.catatan || '-'}</td>
                       <td>
-                        <div className="booking-actions">
-                          {item.status !== 'available' && (
-                            <button
-                              type="button"
-                              onClick={() => handleSetAvailable(item)}
-                            >
-                              Kosongkan
-                            </button>
-                          )}
-
-                          <button
-                            type="button"
-                            className="booking-delete-button"
-                            onClick={() => handleDelete(item.id)}
-                          >
-                            Hapus
-                          </button>
-                        </div>
+                        <span className="booking-status">
+                          {item.status_pembayaran || '-'}
+                        </span>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          )}
+
+          {!loading && !error && (
+            <p className="booking-total">
+              Menampilkan {filteredBookings.length} dari {bookings.length} data booking.
+            </p>
           )}
         </section>
       </main>

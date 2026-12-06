@@ -5,12 +5,18 @@ import Navbar from '../components/Navbar'
 function Dashboard({ adminUser, onLogout, onNavigate }) {
   const [schedules, setSchedules] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     async function loadSchedules() {
-      const data = await fetchSchedules()
-      setSchedules(data)
-      setLoading(false)
+      try {
+        const data = await fetchSchedules()
+        setSchedules(data)
+      } catch (err) {
+        setError(err.message || 'Gagal memuat data jadwal.')
+      } finally {
+        setLoading(false)
+      }
     }
 
     loadSchedules()
@@ -26,24 +32,27 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
   const currentMonth = todayKey.slice(0, 7)
 
   const summary = useMemo(() => {
-    const booked = schedules.filter((item) => item.status === 'booked')
-    const blocked = schedules.filter((item) => item.status === 'blocked')
-    const available = schedules.filter((item) => item.status === 'available')
+    const scheduled = schedules.filter(
+      (item) => item.status === 'Terjadwal'
+    )
 
-    const thisMonth = booked.filter(
+    const completed = schedules.filter(
+      (item) => item.status === 'Selesai'
+    )
+
+    const thisMonth = scheduled.filter(
       (item) => item.tanggal?.startsWith(currentMonth)
     )
 
-    const upcoming = booked
+    const upcoming = scheduled
       .filter((item) => item.tanggal >= todayKey)
       .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
       .slice(0, 5)
 
     return {
       total: schedules.length,
-      booked: booked.length,
-      blocked: blocked.length,
-      available: available.length,
+      scheduled: scheduled.length,
+      completed: completed.length,
       thisMonth: thisMonth.length,
       upcoming,
     }
@@ -75,6 +84,7 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
             <h2>Dashboard</h2>
             <p>Ringkasan aktivitas dan jadwal Eventify.</p>
           </div>
+
           <button
             className="admin-primary-button"
             onClick={() => onNavigate('calendar')}
@@ -85,6 +95,8 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
 
         {loading ? (
           <p>Memuat data jadwal...</p>
+        ) : error ? (
+          <p className="admin-empty-state">{error}</p>
         ) : (
           <>
             <section className="dashboard-stats">
@@ -94,35 +106,40 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
               </div>
 
               <div className="dashboard-stat-card">
-                <span>Terbooking</span>
-                <strong>{summary.booked}</strong>
+                <span>Terjadwal</span>
+                <strong>{summary.scheduled}</strong>
               </div>
 
               <div className="dashboard-stat-card">
-                <span>Diblokir</span>
-                <strong>{summary.blocked}</strong>
+                <span>Selesai</span>
+                <strong>{summary.completed}</strong>
               </div>
 
               <div className="dashboard-stat-card">
-                <span>Kosong / Tersedia</span>
-                <strong>{summary.available}</strong>
+                <span>Jadwal Bulan Ini</span>
+                <strong>{summary.thisMonth}</strong>
               </div>
             </section>
 
             <section className="dashboard-panel">
               <h3>Informasi Jadwal</h3>
+
               <p>
                 Terdapat <strong>{summary.thisMonth}</strong> jadwal
-                terbooking pada bulan ini.
+                berstatus Terjadwal pada bulan ini.
               </p>
+
               <p>
-                Data jadwal yang tersimpan saat ini: <strong>{summary.total}</strong>.
+                Total jadwal yang tersimpan:
+                {' '}
+                <strong>{summary.total}</strong>.
               </p>
             </section>
 
             <section className="dashboard-panel">
               <div className="admin-section-heading">
                 <h3>Jadwal Terdekat</h3>
+
                 <button
                   className="admin-text-button"
                   onClick={() => onNavigate('booking')}
@@ -133,7 +150,7 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
 
               {summary.upcoming.length === 0 ? (
                 <p className="admin-empty-state">
-                  Belum ada jadwal terbooking yang akan datang.
+                  Belum ada jadwal Terjadwal yang akan datang.
                 </p>
               ) : (
                 <div className="admin-table-wrapper">
@@ -146,6 +163,7 @@ function Dashboard({ adminUser, onLogout, onNavigate }) {
                         <th>Paket</th>
                       </tr>
                     </thead>
+
                     <tbody>
                       {summary.upcoming.map((item) => (
                         <tr key={item.id}>

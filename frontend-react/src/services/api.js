@@ -175,6 +175,37 @@ export async function getServices() {
   return toList(await apiFetch('/services'), 'services')
 }
 
+// Mengambil semua layanan untuk halaman admin.
+export async function getAdminServices() {
+  return toList(
+    await apiFetch('/services/admin'),
+    'services'
+  )
+}
+
+// Menambahkan layanan.
+export function createService(payload) {
+  return apiFetch('/services', {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+// Mengubah layanan.
+export function updateService(id, payload) {
+  return apiFetch(`/services/${id}`, {
+    method: 'PATCH',
+    body: payload,
+  })
+}
+
+// Menonaktifkan layanan.
+export function deleteServiceRequest(id) {
+  return apiFetch(`/services/${id}`, {
+    method: 'DELETE',
+  })
+}
+
 /* ==========================================================================
  * BOOKING & DASHBOARD
  * ========================================================================== */
