@@ -312,7 +312,7 @@ ORDER BY total_pendapatan_tambahan DESC NULLS LAST, l.nama_layanan;
 -- (8 rows)
 
 -- ------------------------------------------------------------------------------------
--- QUERY 12) PERFORMA PAKET (ALFANDY)
+-- QUERY 12) PERFORMA PAKET 
 -- ------------------------------------------------------------------------------------
 -- JUDUL   : Rekap jumlah booking, total nilai, dan sisa pembayaran per paket
 -- MASALAH : Pemilik ingin mengetahui paket mana yang menyumbang nilai booking
@@ -340,6 +340,38 @@ ORDER BY total_nilai_booking DESC, pk.nama_paket;
 --  Basic      |              4 |         60000000.00 |    50000000.00 |           10000000.00
 -- (3 rows)
 
+-- ------------------------------------------------------------------------------------
+-- QUERY 13) FILTER BOOKING 
+-- ------------------------------------------------------------------------------------
+-- JUDUL   : Daftar booking untuk kategori acara Wedding
+-- MASALAH : Admin ingin melihat daftar pelanggan yang memesan acara pernikahan
+--           agar lebih mudah mempersiapkan kebutuhan acara sesuai kategorinya.
+
+SELECT
+    b.kode_booking,
+    b.nama_event,
+    p.nama AS nama_pelanggan,
+    b.tanggal_event,
+    b.jumlah_tamu,
+    b.status_booking
+FROM booking b
+JOIN pelanggan p ON p.id = b.pelanggan_id
+WHERE b.kategori_event = 'Wedding'
+  AND b.status_booking <> 'Selesai'
+ORDER BY b.tanggal_event ASC;
+
+-- HASIL   :
+-- kode_booking | nama_event                  | nama_pelanggan | tanggal_event | jumlah_tamu | status_booking
+-- -------------+-----------------------------+----------------+---------------+-------------+---------------
+-- EVT-019      | Pernikahan Adat Batak       | Azka           | 2026-09-18    | 100         | Dikonfirmasi
+-- EVT-023      | Wedding Celebration         | Rizal Saputra  | 2026-10-11    | 450         | Dikonfirmasi
+-- EVT-026      | Pernikahan Rizky dan Aulia  | Carlos         | 2026-11-04    | 200         | Dikonfirmasi
+-- EVT-034      | Wedding Desember            | Nadia Putri    | 2026-12-18    | 95          | Menunggu
+-- EVT-005      | Pernikahan Keluarga         | Humairo        | 2026-12-28    | 220         | Menunggu
+-- EVT-039      | Wedding Garden Party        | Azka           | 2027-01-20    | 470         | Dikonfirmasi
+-- EVT-041      | Wedding Februari            | Dimas Pratama  | 2027-02-04    | 210         | Dikonfirmasi
+-- EVT-009      | Wedding Celebration         | Azka           | 2027-02-20    | 480         | Dikonfirmasi
+-- EVT-049      | Wedding Intimate Maret      | Azka           | 2027-03-22    | 90          | Menunggu
 
 -- ====================================================================================
 -- AKHIR FILE

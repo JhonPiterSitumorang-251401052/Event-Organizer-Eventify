@@ -1,0 +1,1 @@
+Get-Content ..\frontend\assets\js\script.js -TotalCount 100
