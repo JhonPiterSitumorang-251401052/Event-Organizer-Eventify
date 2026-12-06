@@ -311,6 +311,35 @@ ORDER BY total_pendapatan_tambahan DESC NULLS LAST, l.nama_layanan;
 --  Wedding                    | Jenis Acara       |                0 |
 -- (8 rows)
 
+-- ------------------------------------------------------------------------------------
+-- QUERY 12) PERFORMA PAKET (ALFANDY)
+-- ------------------------------------------------------------------------------------
+-- JUDUL   : Rekap jumlah booking, total nilai, dan sisa pembayaran per paket
+-- MASALAH : Pemilik ingin mengetahui paket mana yang menyumbang nilai booking
+--           terbesar serta sisa pembayaran yang masih perlu ditagih per paket
+--           (tidak termasuk booking yang dibatalkan).
+
+SELECT pk.nama_paket,
+       COUNT(b.id) AS jumlah_booking,
+       COALESCE(SUM(b.total_harga), 0) AS total_nilai_booking,
+       COALESCE(SUM(b.jumlah_dibayar), 0) AS total_terbayar,
+       COALESCE(SUM(b.sisa_pembayaran), 0) AS total_sisa_pembayaran
+FROM paket pk
+LEFT JOIN booking b
+  ON b.paket_id = pk.id
+  AND b.status_booking <> 'Dibatalkan'
+GROUP BY pk.id, pk.nama_paket
+HAVING COUNT(b.id) >= 1
+ORDER BY total_nilai_booking DESC, pk.nama_paket;
+
+-- HASIL   :
+--  nama_paket | jumlah_booking | total_nilai_booking | total_terbayar | total_sisa_pembayaran
+-- ------------+----------------+---------------------+----------------+-----------------------
+--  Exclusive  |              3 |        225000000.00 |   150000000.00 |           75000000.00
+--  Premium    |              3 |        105000000.00 |    35000000.00 |           70000000.00
+--  Basic      |              4 |         60000000.00 |    50000000.00 |           10000000.00
+-- (3 rows)
+
 
 -- ====================================================================================
 -- AKHIR FILE
