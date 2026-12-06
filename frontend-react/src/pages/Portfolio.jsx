@@ -320,7 +320,7 @@ function Portfolio({ adminUser, onLogout, onNavigate }) {
             <p>
               {portfolios.length} event telah diselenggarakan dengan total{' '}
               {totalGuests.toLocaleString('id-ID')} tamu.
-              {loading ? ' Memuat data...' : online ? ' Terhubung ke backend.' : ' Mode luring.'}
+              {loading ? ' Memuat data...' : online ? '' : ''}
             </p>
           </div>
           <button type="button" className="admin-primary-button" onClick={openCreate}>
