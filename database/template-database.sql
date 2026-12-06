@@ -39,7 +39,7 @@ FROM booking;
 -- HASIL   :
 --  jumlah_booking | total_pemasukan | total_diterima | total_belum_dibayar
 -- ----------------+-----------------+----------------+---------------------
---              10 |    390000000.00 |   235000000.00 |        155000000.00
+--              50 |   1990000000.00 |  1070000000.00 |        920000000.00
 -- (1 row)
 
 
@@ -60,9 +60,9 @@ ORDER BY jumlah_booking DESC, status_pembayaran;
 -- HASIL   :
 --  status_pembayaran | jumlah_booking | total_nominal
 -- -------------------+----------------+---------------
---  Lunas             |              5 |  155000000.00
---  DP                |              3 |  165000000.00
---  Belum Dibayar     |              2 |   70000000.00
+--  DP                |             20 |  840000000.00
+--  Lunas             |             19 |  785000000.00
+--  Belum Dibayar     |             11 |  365000000.00
 -- (3 rows)
 
 
@@ -81,7 +81,7 @@ FROM booking;
 -- HASIL   :
 --  rata_nilai_booking | booking_termurah | booking_termahal
 -- --------------------+------------------+------------------
---         39000000.00 |      15000000.00 |      75000000.00
+--         39800000.00 |      15000000.00 |      75000000.00
 -- (1 row)
 
 
@@ -100,16 +100,20 @@ GROUP BY 1
 ORDER BY 1;
 
 -- HASIL   :
---  bulan  | jumlah_booking | nilai_booking
+--  bulan   | jumlah_booking | nilai_booking
 -- ---------+----------------+---------------
 --  2026-02 |              1 |   15000000.00
 --  2026-03 |              1 |   35000000.00
 --  2026-04 |              1 |   75000000.00
---  2026-12 |              2 |   50000000.00
---  2027-01 |              2 |   90000000.00
---  2027-02 |              2 |  110000000.00
---  2027-03 |              1 |   15000000.00
--- (7 rows)
+--  2026-08 |              5 |  175000000.00
+--  2026-09 |              5 |  215000000.00
+--  2026-10 |              5 |  175000000.00
+--  2026-11 |              5 |  235000000.00
+--  2026-12 |              7 |  225000000.00
+--  2027-01 |              7 |  305000000.00
+--  2027-02 |              7 |  345000000.00
+--  2027-03 |              6 |  190000000.00
+-- (11 rows)
 
 
 -- ------------------------------------------------------------------------------------
@@ -129,10 +133,10 @@ ORDER BY jumlah_booking DESC, total_tamu DESC;
 -- HASIL   :
 --  kategori_event  | jumlah_booking | total_tamu
 -- -----------------+----------------+------------
---  Corporate Event |              3 |        910
---  Wedding         |              3 |        780
---  Seminar         |              2 |        430
---  Birthday        |              2 |        160
+--  Corporate Event |             14 |       4320
+--  Wedding         |             14 |       3695
+--  Seminar         |             11 |       2875
+--  Birthday        |             11 |        945
 -- (4 rows)
 
 
@@ -154,15 +158,14 @@ ORDER BY total_transaksi DESC
 LIMIT 5;
 
 -- HASIL   :
---  pelanggan |       email       | jumlah_booking | total_transaksi
--- -----------+-------------------+----------------+-----------------
---  Alfandy   | alfandy@gmail.com |              2 |    110000000.00
---  Azka      | azka@gmail.com    |              2 |     90000000.00
---  Carlos    | carlos@gmail.com  |              2 |     90000000.00
---  Jhon      | jhon@gmail.com    |              2 |     50000000.00
---  Humairo   | humairo@gmail.com |              2 |     50000000.00
+--  pelanggan     |       email       | jumlah_booking | total_transaksi
+-- ---------------+-------------------+----------------+-----------------
+--  Carlos        | carlos@gmail.com  |              6 |    290000000.00
+--  Alfandy       | alfandy@gmail.com |              6 |    270000000.00
+--  Humairo       | humairo@gmail.com |              6 |    250000000.00
+--  Rizal Saputra | rizal@example.com |              4 |    240000000.00
+--  Azka          | azka@gmail.com    |              6 |    230000000.00
 -- (5 rows)
-
 
 -- ------------------------------------------------------------------------------------
 -- QUERY 7) STATUS OPERASIONAL
@@ -184,38 +187,48 @@ WHERE b.status_booking = 'Menunggu'
 ORDER BY b.tanggal_event;
 
 -- HASIL   :
---  kode_booking |     nama_event      | tanggal_event | status_booking | status_pembayaran | pelanggan |  no_telepon
--- --------------+---------------------+---------------+----------------+-------------------+-----------+--------------
---  EVT-005      | Pernikahan Keluarga | 2026-12-28    | Menunggu       | Belum Dibayar     | Humairo   | 081234567805
---  EVT-008      | Seminar Pendidikan  | 2027-02-10    | Menunggu       | Belum Dibayar     | Alfandy   | 081234567803
--- (2 rows)
+-- kode_booking | nama_event                     | tanggal_event | status_booking | status_pembayaran | nama_pelanggan | no_telepon
+-- -------------+--------------------------------+---------------+----------------+-------------------+----------------+---------------
+-- EVT-013      | Corporate Gathering Perusahaan | 2026-08-15    | Menunggu       | Belum Dibayar     | Rizal Saputra  | 081234567812
+-- EVT-017      | Ulang Tahun Anak Ceria         | 2026-09-07    | Menunggu       | Belum Dibayar     | Jhon           | 081234567802
+-- EVT-020      | Launching Produk Perusahaan    | 2026-09-25    | Menunggu       | Belum Dibayar     | Humairo        | 081234567805
+-- EVT-024      | Gathering Karyawan             | 2026-10-17    | Menunggu       | Belum Dibayar     | Nadia Putri    | 081234567813
+-- EVT-028      | Birthday Party Tema Laut       | 2026-11-13    | Menunggu       | Belum Dibayar     | Alfandy        | 081234567803
+-- EVT-034      | Wedding Desember               | 2026-12-18    | Menunggu       | Belum Dibayar     | Nadia Putri    | 081234567813
+-- EVT-005      | Pernikahan Keluarga            | 2026-12-28    | Menunggu       | Belum Dibayar     | Humairo        | 081234567805
+-- EVT-038      | Seminar Pengembangan Karier    | 2027-01-14    | Menunggu       | Belum Dibayar     | Alfandy        | 081234567803
+-- EVT-008      | Seminar Pendidikan             | 2027-02-10    | Menunggu       | Belum Dibayar     | Alfandy        | 081234567803
+-- EVT-043      | Birthday Surprise              | 2027-02-15    | Menunggu       | Belum Dibayar     | Rizal Saputra  | 081234567812
+-- EVT-049      | Wedding Intimate Maret         | 2027-03-22    | Menunggu       | Belum Dibayar     | Azka           | 081234567804
+-- (11 rows)
 
 
 -- ------------------------------------------------------------------------------------
 -- QUERY 8) KALENDER JADWAL
 -- ------------------------------------------------------------------------------------
--- JUDUL   : Ketersediaan slot kalender pada Desember 2026
--- MASALAH : Admin kalender perlu mengetahui tanggal mana yang sudah terbooking,
---           diblokir, atau masih kosong untuk ditawarkan kepada klien baru.
+-- JUDUL   : Daftar jadwal acara yang tercatat pada Desember 2026
+-- MASALAH : Admin perlu melihat jadwal acara yang sudah tercatat selama Desember 2026,
+--           termasuk tanggal, status, waktu, lokasi, dan catatan acara
+--           agar dapat memantau kegiatan yang telah dijadwalkan.
 
-SELECT j.tanggal,
-       j.slot_status,
-       j.judul_event,
-       j.klien,
-       j.waktu_mulai,
-       j.waktu_selesai,
-       j.lokasi
+SELECT
+    j.tanggal,
+    j.status,
+    j.booking_id,
+    j.waktu_mulai,
+    j.waktu_selesai,
+    j.lokasi,
+    j.catatan
 FROM jadwal j
 WHERE j.tanggal BETWEEN DATE '2026-12-01' AND DATE '2026-12-31'
 ORDER BY j.tanggal, j.id;
 
 -- HASIL   :
---  tanggal   | slot_status |              judul_event              |  klien  | waktu_mulai | waktu_selesai |        lokasi
--- ------------+-------------+---------------------------------------+---------+-------------+---------------+----------------------
---  2026-12-20 | booked      | Ulang Tahun Putri                     | Azka    | 09:00:00    | 17:00:00      | Medan
---  2026-12-24 | blocked     | Venue dikunci untuk perawatan berkala | -       | 08:00:00    | 22:00:00      | Grand Ballroom Medan
---  2026-12-28 | booked      | Pernikahan Keluarga                   | Humairo | 08:00:00    | 17:00:00      | Deli Serdang
--- (3 rows)
+-- tanggal    | status     | booking_id | waktu_mulai | waktu_selesai | lokasi      | catatan
+-- -----------+------------+------------+-------------+---------------+-------------+-----------------------------------
+-- 2026-12-20 | Terjadwal  | 4          | 09:00:00    | 17:00:00      | Medan       | Persiapan ulang tahun
+-- 2026-12-29 | Terjadwal  | 5          | 08:00:00    | 17:00:00      | Deli Serdang| Persiapan pernikahan keluarga
+-- (2 rows)
 
 
 -- ------------------------------------------------------------------------------------
@@ -269,11 +282,11 @@ GROUP BY pk.id, pk.nama_paket, pk.harga, pk.kapasitas_tamu
 ORDER BY jumlah_dipakai DESC, pk.harga;
 
 -- HASIL   :
---  nama_paket |    harga    | kapasitas_tamu | jumlah_dipakai | total_nilai_booking
--- ------------+-------------+----------------+----------------+---------------------
---  Basic      | 15000000.00 |            100 |              4 |         60000000.00
---  Premium    | 35000000.00 |            250 |              3 |        105000000.00
---  Exclusive  | 75000000.00 |            500 |              3 |        225000000.00
+-- nama_paket | harga       | kapasitas | jumlah_booking | total_transaksi
+-- -----------+-------------+-----------+----------------+----------------
+-- Basic      | 15000000.00 | 100       | 18             | 270000000.00
+-- Premium    | 35000000.00 | 250       | 17             | 595000000.00
+-- Exclusive  | 75000000.00 | 500       | 15             | 1125000000.00
 -- (3 rows)
 
 
@@ -285,30 +298,30 @@ ORDER BY jumlah_dipakai DESC, pk.harga;
 -- ------------------------------------------------------------------------------------
 -- QUERY 11) LAYANAN TAMBAHAN
 -- ------------------------------------------------------------------------------------
--- JUDUL   : Pendapatan dari layanan tambahan yang paling laris
--- MASALAH : Pemilik ingin mengetahui layanan pendukung mana yang paling sering
---           dibeli klien untuk menentukan paket bundling berikutnya.
+-- JUDUL   : Total pendapatan dari setiap layanan tambahan
+-- MASALAH : Admin ingin mengetahui layanan tambahan yang paling banyak digunakan
+--           dan menghasilkan pendapatan terbesar.
 
-SELECT l.nama_layanan,
-       l.kategori,
-       COUNT(db.id) AS jumlah_pemakaian,
-       SUM(db.subtotal) AS total_pendapatan_tambahan
+SELECT
+    l.nama_layanan,
+    COUNT(db.id) AS jumlah_pemakaian,
+    COALESCE(SUM(db.subtotal), 0) AS total_pendapatan_tambahan
 FROM layanan l
 LEFT JOIN detail_booking db ON db.layanan_id = l.id
-GROUP BY l.id, l.nama_layanan, l.kategori
-ORDER BY total_pendapatan_tambahan DESC NULLS LAST, l.nama_layanan;
+GROUP BY l.id, l.nama_layanan
+ORDER BY total_pendapatan_tambahan DESC, l.nama_layanan;
 
 -- HASIL   :
---         nama_layanan        |     kategori      | jumlah_pemakaian | total_pendapatan_tambahan
--- ----------------------------+-------------------+------------------+---------------------------
---  Catering Tambahan          | Layanan Pendukung |                2 |               10000000.00
---  Dekorasi Tambahan          | Layanan Pendukung |                3 |                9000000.00
---  Dokumentasi Foto dan Video | Layanan Pendukung |                3 |                7500000.00
---  Sound System Tambahan      | Layanan Pendukung |                2 |                3000000.00
---  Birthday                   | Jenis Acara       |                0 |
---  Corporate Event            | Jenis Acara       |                0 |
---  Seminar                    | Jenis Acara       |                0 |
---  Wedding                    | Jenis Acara       |                0 |
+-- nama_layanan                  | jumlah_pemakaian | total_pendapatan_tambahan
+-- ------------------------------+------------------+--------------------------
+-- Catering Tambahan             | 2                | 10000000.00
+-- Dekorasi Tambahan             | 3                | 9000000.00
+-- Dokumentasi Foto dan Video    | 3                | 7500000.00
+-- Sound System Tambahan         | 2                | 3000000.00
+-- Birthday                      | 0                | 0
+-- Corporate Event               | 0                | 0
+-- Seminar                       | 0                | 0
+-- Wedding                       | 0                | 0
 -- (8 rows)
 
 -- ------------------------------------------------------------------------------------
@@ -333,11 +346,11 @@ HAVING COUNT(b.id) >= 1
 ORDER BY total_nilai_booking DESC, pk.nama_paket;
 
 -- HASIL   :
---  nama_paket | jumlah_booking | total_nilai_booking | total_terbayar | total_sisa_pembayaran
--- ------------+----------------+---------------------+----------------+-----------------------
---  Exclusive  |              3 |        225000000.00 |   150000000.00 |           75000000.00
---  Premium    |              3 |        105000000.00 |    35000000.00 |           70000000.00
---  Basic      |              4 |         60000000.00 |    50000000.00 |           10000000.00
+-- nama_paket | jumlah_booking | total_transaksi | total_dibayar | sisa_pembayaran
+-- -----------+----------------+-----------------+---------------+-----------------
+-- Exclusive  | 15             | 1125000000.00   | 650000000.00  | 475000000.00
+-- Premium    | 17             | 595000000.00    | 295000000.00  | 300000000.00
+-- Basic      | 18             | 270000000.00    | 125000000.00  | 145000000.00
 -- (3 rows)
 
 -- ------------------------------------------------------------------------------------
@@ -372,6 +385,7 @@ ORDER BY b.tanggal_event ASC;
 -- EVT-041      | Wedding Februari            | Dimas Pratama  | 2027-02-04    | 210         | Dikonfirmasi
 -- EVT-009      | Wedding Celebration         | Azka           | 2027-02-20    | 480         | Dikonfirmasi
 -- EVT-049      | Wedding Intimate Maret      | Azka           | 2027-03-22    | 90          | Menunggu
+-- (9 rows)
 
 -- ------------------------------------------------------------------------------------
 -- QUERY 14) BOOKING — DAFTAR PIUTANG / BELUM LUNAS
@@ -397,19 +411,40 @@ WHERE b.status_pembayaran <> 'Lunas'
 ORDER BY b.tanggal_event ASC;
 
 -- HASIL   :
---  kode_booking |           nama_event            | tanggal_event |   pelanggan   |  no_telepon  | total_harga | jumlah_dibayar | sisa_pembayaran | sisa_hari
--- --------------+---------------------------------+---------------+---------------+---------------+-------------+----------------+-----------------+-----------
---  EVT-012      | Seminar Pendidikan Nasional     | 2026-08-10    | Putri Amelia  | 081234567811 | 35000000.00 |    10000000.00 |     25000000.00 |      -118
---  EVT-013      | Corporate Gathering Perusahaan  | 2026-08-15    | Rizal Saputra | 081234567812 | 75000000.00 |           0.00 |     75000000.00 |      -113
---  EVT-014      | Birthday Party Nadia            | 2026-08-20    | Nadia Putri   | 081234567813 | 15000000.00 |     5000000.00 |     10000000.00 |      -108
---  EVT-016      | Seminar Bisnis Digital          | 2026-09-03    | Carlos        | 081234567801 | 75000000.00 |    25000000.00 |     50000000.00 |       -94
---  EVT-017      | Ulang Tahun Anak Ceria          | 2026-09-07    | Jhon          | 081234567802 | 15000000.00 |           0.00 |     15000000.00 |       -90
---  EVT-019      | Pernikahan Adat Batak           | 2026-09-18    | Azka          | 081234567804 | 15000000.00 |     5000000.00 |     10000000.00 |       -79
---  EVT-020      | Launching Produk Perusahaan     | 2026-09-25    | Humairo       | 081234567805 | 75000000.00 |           0.00 |     75000000.00 |       -72
---  EVT-022      | Birthday Party Keluarga         | 2026-10-06    | Putri Amelia  | 081234567811 | 15000000.00 |     5000000.00 |     10000000.00 |       -61
---  EVT-023      | Wedding Celebration             | 2026-10-11    | Rizal Saputra | 081234567812 | 75000000.00 |    25000000.00 |     50000000.00 |       -56
---  EVT-024      | Gathering Karyawan              | 2026-10-17    | Nadia Putri   | 081234567813 | 35000000.00 |           0.00 |     35000000.00 |       -50
--- (10 rows)
+-- kode_booking | nama_event                    | tanggal_event | nama_pelanggan  | no_telepon    | total_harga | jumlah_dibayar | sisa_pembayaran | hari_menuju_acara
+-- -------------+-------------------------------+---------------+-----------------+------------=--+-------------+----------------+-----------------+-----------------
+-- EVT-012      | Seminar Pendidikan Nasional   | 2026-08-10    | Putri Amelia    | 081234567811  | 35000000.00 | 10000000.00    | 25000000.00     | -118
+-- EVT-013      | Corporate Gathering Perusahaan| 2026-08-15    | Rizal Saputra   | 081234567812  | 75000000.00 | 0.00           | 75000000.00     | -113
+-- EVT-014      | Birthday Party Nadia          | 2026-08-20    | Nadia Putri     | 081234567813  | 15000000.00 | 5000000.00     | 10000000.00     | -108
+-- EVT-016      | Seminar Bisnis Digital        | 2026-09-03    | Carlos          | 081234567801  | 75000000.00 | 25000000.00    | 50000000.00     | -94
+-- EVT-017      | Ulang Tahun Anak Ceria        | 2026-09-07    | Jhon            | 081234567802  | 15000000.00 | 0.00           | 15000000.00     | -90
+-- EVT-019      | Pernikahan Adat Batak         | 2026-09-18    | Azka            | 081234567804  | 15000000.00 | 5000000.00     | 10000000.00     | -79
+-- EVT-020      | Launching Produk Perusahaan   | 2026-09-25    | Humairo         | 081234567805  | 75000000.00 | 0.00           | 75000000.00     | -72
+-- EVT-022      | Birthday Party Keluarga       | 2026-10-06    | Putri Amelia    | 081234567811  | 15000000.00 | 5000000.00     | 10000000.00     | -61
+-- EVT-023      | Wedding Celebration           | 2026-10-11    | Rizal Saputra   | 081234567812  | 75000000.00 | 25000000.00    | 50000000.00     | -56
+-- EVT-024      | Gathering Karyawan            | 2026-10-17    | Nadia Putri     | 081234567813  | 35000000.00 | 0.00           | 35000000.00     | -50
+-- EVT-026      | Pernikahan Rizky dan Aulia    | 2026-11-04    | Carlos          | 081234567801  | 35000000.00 | 10000000.00    | 25000000.00     | -32
+-- EVT-028      | Birthday Party Tema Laut      | 2026-11-13    | Alfandy         | 081234567803  | 15000000.00 | 0.00           | 15000000.00     | -23
+-- EVT-029      | Corporate Anniversary         | 2026-11-19    | Azka            | 081234567804  | 35000000.00 | 5000000.00     | 30000000.00     | -17
+-- EVT-031      | Ulang Tahun Akhir Tahun       | 2026-12-03    | Dimas Pratama   | 081234567810  | 15000000.00 | 5000000.00     | 10000000.00     | -3
+-- EVT-033      | Corporate Year End Gathering  | 2026-12-12    | Rizal Saputra   | 081234567812  | 75000000.00 | 25000000.00    | 50000000.00     | 6
+-- EVT-034      | Wedding Desember              | 2026-12-18    | Nadia Putri     | 081234567813  | 15000000.00 | 0.00           | 15000000.00     | 12
+-- EVT-004      | Ulang Tahun Putri             | 2026-12-20    | Azka            | 081234567804  | 15000000.00 | 5000000.00     | 10000000.00     | 14
+-- EVT-035      | Birthday Celebration          | 2026-12-27    | Fajar Ramadhan  | 081234567814  | 35000000.00 | 10000000.00    | 25000000.00     | 21
+-- EVT-005      | Pernikahan Keluarga           | 2026-12-28    | Humairo         | 081234567805  | 35000000.00 | 0.00           | 35000000.00     | 22
+-- EVT-037      | Birthday Party Januari        | 2027-01-09    | Jhon            | 081234567802  | 15000000.00 | 5000000.00     | 10000000.00     | 34
+-- EVT-038      | Seminar Pengembangan Karier   | 2027-01-14    | Alfandy         | 081234567803  | 35000000.00 | 0.00           | 35000000.00     | 39
+-- EVT-006      | Company Anniversary           | 2027-01-15    | Carlos          | 081234567801  | 75000000.00 | 25000000.00    | 50000000.00     | 40
+-- EVT-039      | Wedding Garden Party          | 2027-01-20    | Azka            | 081234567804  | 75000000.00 | 25000000.00    | 50000000.00     | 45
+-- EVT-041      | Wedding Februari              | 2027-02-04    | Dimas Pratama   | 081234567810  | 35000000.00 | 10000000.00    | 25000000.00     | 60
+-- EVT-008      | Seminar Pendidikan            | 2027-02-10    | Alfandy         | 081234567803  | 35000000.00 | 0.00           | 35000000.00     | 66
+-- EVT-043      | Birthday Surprise             | 2027-02-15    | Rizal Saputra   | 081234567812  | 15000000.00 | 0.00           | 15000000.00     | 71
+-- EVT-009      | Wedding Celebration           | 2027-02-20    | Azka            | 081234567804  | 75000000.00 | 50000000.00    | 25000000.00     | 76
+-- EVT-044      | Corporate Product Launching   | 2027-02-21    | Nadia Putri     | 081234567813  | 35000000.00 | 5000000.00     | 30000000.00     | 77
+-- EVT-046      | Birthday Party Maret          | 2027-03-04    | Carlos          | 081234567801  | 15000000.00 | 5000000.00     | 10000000.00     | 88
+-- EVT-048      | Corporate Annual Meeting      | 2027-03-16    | Alfandy         | 081234567803  | 75000000.00 | 25000000.00    | 50000000.00     | 100
+-- EVT-049      | Wedding Intimate Maret        | 2027-03-22    | Azka            | 081234567804  | 15000000.00 | 0.00           | 15000000.00     | 106
+-- (31 rows)
 -- Catatan: sisa_hari negatif berarti tanggal event sudah lewat, tetapi status booking
 --          belum Selesai. Total keseluruhan ada 31 booking yang belum lunas.
 
@@ -441,20 +476,41 @@ LEFT JOIN jadwal j
 GROUP BY t.tgl
 ORDER BY t.tgl;
 
--- HASIL (10 baris pertama; total 31 baris):
---  tgl        | jumlah_jadwal | status
--- ------------+---------------+--------
---  2026-12-01 |             0 | Kosong
---  2026-12-02 |             0 | Kosong
---  2026-12-03 |             0 | Kosong
---  2026-12-04 |             0 | Kosong
---  2026-12-05 |             0 | Kosong
---  2026-12-06 |             0 | Kosong
---  2026-12-07 |             0 | Kosong
---  2026-12-08 |             0 | Kosong
---  2026-12-09 |             0 | Kosong
---  2026-12-10 |             0 | Kosong
--- (10 rows)
+-- HASIL   :
+-- tanggal    | jumlah_booking | status_ketersediaan
+-- -----------+----------------+---------------------
+-- 2026-12-01 | 0              | Kosong
+-- 2026-12-02 | 0              | Kosong
+-- 2026-12-03 | 0              | Kosong
+-- 2026-12-04 | 0              | Kosong
+-- 2026-12-05 | 0              | Kosong
+-- 2026-12-06 | 0              | Kosong
+-- 2026-12-07 | 0              | Kosong
+-- 2026-12-08 | 0              | Kosong
+-- 2026-12-09 | 0              | Kosong
+-- 2026-12-10 | 0              | Kosong
+-- 2026-12-11 | 0              | Kosong
+-- 2026-12-12 | 0              | Kosong
+-- 2026-12-13 | 0              | Kosong
+-- 2026-12-14 | 0              | Kosong
+-- 2026-12-15 | 0              | Kosong
+-- 2026-12-16 | 0              | Kosong
+-- 2026-12-17 | 0              | Kosong
+-- 2026-12-18 | 0              | Kosong
+-- 2026-12-19 | 0              | Kosong
+-- 2026-12-20 | 1              | Terisi
+-- 2026-12-21 | 0              | Kosong
+-- 2026-12-22 | 0              | Kosong
+-- 2026-12-23 | 0              | Kosong
+-- 2026-12-24 | 0              | Kosong
+-- 2026-12-25 | 0              | Kosong
+-- 2026-12-26 | 0              | Kosong
+-- 2026-12-27 | 0              | Kosong
+-- 2026-12-28 | 0              | Kosong
+-- 2026-12-29 | 1              | Terisi
+-- 2026-12-30 | 0              | Kosong
+-- 2026-12-31 | 0              | Kosong
+-- (31 rows)
 -- Catatan: 2026-12-20 dan 2026-12-28 berstatus Terisi (masing-masing 1 jadwal).
 
 -- ====================================================================================
