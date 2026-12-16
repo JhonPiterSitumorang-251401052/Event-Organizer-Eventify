@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken')
+const { HttpError } = require('../utils/httpErrors')
 
 /**
  * Middleware autentikasi admin.
@@ -17,6 +18,13 @@ function requireAdmin(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET)
+
+    // Token sah secara tanda tangan tetapi bukan milik admin -> 403 lewat
+    // handler error terpusat (bukan 401, karena kredensialnya valid).
+    if (payload.role !== 'admin') {
+      return next(new HttpError(403))
+    }
+
     req.admin = payload
     return next()
   } catch (err) {

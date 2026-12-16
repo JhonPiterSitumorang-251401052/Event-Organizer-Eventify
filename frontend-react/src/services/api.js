@@ -6,6 +6,8 @@
  * Nilai base URL bisa dioverride lewat environment variable VITE_API_URL.
  */
 
+import { httpErrorFrom, UNAUTHORIZED_EVENT } from './httpError'
+
 export const API_BASE =
   import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
@@ -70,10 +72,12 @@ export async function apiFetch(path, options = {}) {
   const payload = await res.json().catch(() => null)
 
   if (!res.ok) {
-    const message =
-      (payload && (payload.message || payload.error)) ||
-      `Request gagal (${res.status})`
-    throw new Error(message)
+    // 401 selain dari endpoint login = token tidak valid / kedaluwarsa.
+    // Pancarkan event global supaya App bisa menampilkan halaman 401 terpusat.
+    if (res.status === 401 && !path.startsWith('/auth/login')) {
+      window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT))
+    }
+    throw httpErrorFrom(res, payload)
   }
 
   return payload

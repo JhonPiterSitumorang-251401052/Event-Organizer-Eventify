@@ -20,7 +20,7 @@ function toIsoDate(value) {
  * GET /api/bookings — daftar booking beserta nama pelanggan, paket, dan
  * status pembayarannya. Dipakai halaman Dashboard admin.
  */
-router.get('/', requireAdmin, async (_req, res) => {
+router.get('/', requireAdmin, async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT b.id, b.kode_booking, b.nama_event, b.kategori_event,
@@ -56,7 +56,7 @@ router.get('/', requireAdmin, async (_req, res) => {
       }))
     )
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 

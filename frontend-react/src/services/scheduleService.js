@@ -1,3 +1,5 @@
+import { httpErrorFrom } from './httpError'
+
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const AUTH_KEY = 'eventify_admin_session'
 
@@ -32,7 +34,10 @@ async function handleResponse(res) {
   const data = await res.json().catch(() => ({}))
 
   if (!res.ok) {
-    throw new Error(data.message || 'Terjadi kesalahan pada server.')
+    // Lempar HttpError (punya .status) tetapi JANGAN pancarkan event sesi
+    // berakhir di sini: loginAdmin juga memakai fungsi ini, dan login gagal
+    // cukup menampilkan pesan inline di halaman login.
+    throw httpErrorFrom(res, data)
   }
 
   return data

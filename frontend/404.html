@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#104f55" />
+    <title>404 - Page Not Found | Eventify</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+        background: #f5f7f5;
+        color: #333;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        overflow: hidden;
+        padding: 46px 40px 38px;
+        background: #fff;
+        border: 1px solid #e2e8e3;
+        border-radius: 16px;
+        box-shadow: 0 18px 45px rgba(16, 79, 85, 0.12);
+        text-align: center;
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(135deg, #104f55, #32746d);
+      }
+
+      .logo {
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+
+      .logo-event {
+        color: #010505;
+      }
+
+      .logo-ify {
+        color: #32746d;
+      }
+
+      .code {
+        margin: 18px 0 0;
+        font-size: clamp(72px, 18vw, 140px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: #104f55;
+        background: linear-gradient(135deg, #104f55, #32746d);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      h1 {
+        margin: 10px 0 0;
+        color: #104f55;
+        font-size: 24px;
+      }
+
+      p {
+        margin: 10px auto 0;
+        max-width: 380px;
+        color: #666;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        min-width: 140px;
+        padding: 11px 18px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        border: none;
+        background: linear-gradient(135deg, #104f55, #32746d);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(16, 79, 85, 0.22);
+      }
+
+      .btn-secondary {
+        border: 1px solid #32746d;
+        background: #fff;
+        color: #104f55;
+      }
+
+      .btn-secondary:hover {
+        background: #e9f3f2;
+      }
+
+      .support {
+        display: inline-block;
+        margin-top: 22px;
+        color: #32746d;
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 600px) {
+        .card {
+          padding: 30px 20px 26px;
+          border-radius: 12px;
+        }
+
+        .actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="alert">
+      <div class="logo">
+        <span class="logo-event">Event</span><span class="logo-ify">ify</span>
+      </div>
+
+      <div class="code">404</div>
+      <h1>Page Not Found</h1>
+      <p>The page you are looking for does not exist or has been moved.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="/index.html">Back to Home</a>
+        <button class="btn btn-secondary" type="button" id="go-back">Go Back</button>
+      </div>
+
+      <a class="support" href="mailto:support@eventify.example">Contact Support</a>
+    </main>
+
+    <script>
+      document.getElementById('go-back').addEventListener('click', function () {
+        if (window.history.length > 1) window.history.back()
+        else window.location.href = '/index.html'
+      })
+    </script>
+  </body>
+</html>

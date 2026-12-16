@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "test": "node --test tests/*",
     "db:init": "node src/scripts/initDb.js",
     "admin:create": "node src/scripts/createAdmin.js",
     "dashboard:export": "node src/scripts/exportDashboard.js"

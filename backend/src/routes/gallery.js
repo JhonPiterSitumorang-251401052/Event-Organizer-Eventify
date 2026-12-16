@@ -59,7 +59,7 @@ function hapusFile(relatif) {
 }
 
 /** GET /api/gallery — seluruh foto galeri beserta judul portofolionya. */
-router.get('/', async (_req, res) => {
+router.get('/', async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT g.*, p.judul
@@ -69,12 +69,12 @@ router.get('/', async (_req, res) => {
     )
     res.json(result.rows.map(toClient))
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** POST /api/gallery — tambah foto galeri (field `foto`, opsional portfolio_id). */
-router.post('/', requireAdmin, upload.single('foto'), async (req, res) => {
+router.post('/', requireAdmin, upload.single('foto'), async (req, res, next) => {
   const body = req.body || {}
 
   if (!req.file && !body.image_path) {
@@ -102,12 +102,12 @@ router.post('/', requireAdmin, upload.single('foto'), async (req, res) => {
     res.status(201).json({ gallery: toClient(result.rows[0]) })
   } catch (err) {
     if (req.file) hapusFile(image)
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** PATCH /api/gallery/:id — ubah caption / urutan / foto. */
-router.patch('/:id', requireAdmin, upload.single('foto'), async (req, res) => {
+router.patch('/:id', requireAdmin, upload.single('foto'), async (req, res, next) => {
   const body = req.body || {}
   const set = []
   const values = []
@@ -156,12 +156,12 @@ router.patch('/:id', requireAdmin, upload.single('foto'), async (req, res) => {
     res.json({ gallery: toClient(result.rows[0]) })
   } catch (err) {
     if (req.file) hapusFile(`/uploads/${req.file.filename}`)
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** DELETE /api/gallery/:id — hapus foto galeri. */
-router.delete('/:id', requireAdmin, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     const lama = await pool.query('SELECT image_path FROM gallery WHERE id = $1', [
       req.params.id,
@@ -179,7 +179,7 @@ router.delete('/:id', requireAdmin, async (req, res) => {
 
     res.json({ deleted: true, id: Number(req.params.id) })
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 

@@ -78,19 +78,19 @@ function hapusFile(relatif) {
 }
 
 /** GET /api/portfolio — daftar portofolio event. */
-router.get('/', async (_req, res) => {
+router.get('/', async (_req, res, next) => {
   try {
     const result = await pool.query(
       'SELECT * FROM portfolio ORDER BY tanggal_event DESC NULLS LAST, id ASC'
     )
     res.json(result.rows.map(toClient))
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** POST /api/portfolio — tambah portofolio, opsional unggah gambar (field `cover`). */
-router.post('/', requireAdmin, upload.single('cover'), async (req, res) => {
+router.post('/', requireAdmin, upload.single('cover'), async (req, res, next) => {
   const body = req.body || {}
   const judul = (body.judul || '').trim()
 
@@ -123,12 +123,12 @@ router.post('/', requireAdmin, upload.single('cover'), async (req, res) => {
     res.status(201).json({ portfolio: toClient(result.rows[0]) })
   } catch (err) {
     if (req.file) hapusFile(`/uploads/${req.file.filename}`)
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** PATCH /api/portfolio/:id — ubah portofolio, opsional ganti gambar. */
-router.patch('/:id', requireAdmin, upload.single('cover'), async (req, res) => {
+router.patch('/:id', requireAdmin, upload.single('cover'), async (req, res, next) => {
   const body = req.body || {}
 
   const kandidat = {
@@ -198,12 +198,12 @@ router.patch('/:id', requireAdmin, upload.single('cover'), async (req, res) => {
     res.json({ portfolio: toClient(result.rows[0]) })
   } catch (err) {
     if (req.file) hapusFile(`/uploads/${req.file.filename}`)
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 /** DELETE /api/portfolio/:id — hapus portofolio beserta galerinya. */
-router.delete('/:id', requireAdmin, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     const lama = await pool.query(
       'SELECT cover_image FROM portfolio WHERE id = $1',
@@ -223,7 +223,7 @@ router.delete('/:id', requireAdmin, async (req, res) => {
 
     res.json({ deleted: true, id: Number(req.params.id) })
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 

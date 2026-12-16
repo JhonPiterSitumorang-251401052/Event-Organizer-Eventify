@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Halaman error Eventify (dipakai ErrorPage.jsx)
+   Palet mengikuti branding: #104f55, #32746d, latar #f5f7f5 / #e9f3f2.
+   ========================================================================== */
+
+.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 20px;
+  background: #f5f7f5;
+  color: #333;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.error-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  padding: 46px 40px 38px;
+  background: #fff;
+  border: 1px solid #e2e8e3;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(16, 79, 85, 0.12);
+  text-align: center;
+}
+
+/* Garis aksen gradien di bagian atas kartu. */
+.error-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(135deg, #104f55, #32746d);
+}
+
+/* Logo kecil Eventify. Kelas .logo-event/.logo-ify juga didefinisikan di
+   App.css, tetapi di-scope ulang di sini supaya halaman tetap rapi walau
+   dirender di luar aplikasi utama. */
+.error-logo {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.error-page .logo-event {
+  color: #010505;
+}
+
+.error-page .logo-ify {
+  color: #32746d;
+}
+
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 24px 0 10px;
+  border-radius: 50%;
+  background: #e9f3f2;
+  color: #32746d;
+}
+
+.error-code {
+  margin: 0;
+  font-size: clamp(72px, 18vw, 140px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #104f55; /* fallback bila background-clip tidak didukung */
+  background: linear-gradient(135deg, #104f55, #32746d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.error-title {
+  margin: 10px 0 0;
+  color: #104f55;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.error-description {
+  margin: 10px auto 0;
+  max-width: 380px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.error-detail {
+  margin: 12px auto 0;
+  max-width: 400px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f5f7f5;
+  border: 1px solid #e2e8e3;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.error-btn {
+  min-width: 140px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    color 0.15s ease, border-color 0.15s ease;
+}
+
+.error-btn:hover {
+  transform: translateY(-1px);
+}
+
+.error-btn:focus-visible,
+.error-support-link:focus-visible {
+  outline: 2px solid #32746d;
+  outline-offset: 2px;
+}
+
+.error-btn-primary {
+  border: none;
+  background: linear-gradient(135deg, #104f55, #32746d);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(16, 79, 85, 0.22);
+}
+
+.error-btn-primary:hover {
+  box-shadow: 0 10px 22px rgba(16, 79, 85, 0.3);
+}
+
+.error-btn-secondary {
+  border: 1px solid #32746d;
+  background: #fff;
+  color: #104f55;
+}
+
+.error-btn-secondary:hover {
+  background: #e9f3f2;
+}
+
+.error-btn-tertiary {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #32746d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error-btn-tertiary:hover {
+  background: #f5f7f5;
+}
+
+.error-support-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #32746d;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error-support-link:hover {
+  color: #104f55;
+}
+
+@media (max-width: 600px) {
+  .error-page {
+    padding: 18px 12px;
+  }
+
+  .error-card {
+    padding: 30px 20px 26px;
+    border-radius: 12px;
+  }
+
+  .error-logo {
+    font-size: 21px;
+  }
+
+  .error-icon {
+    width: 54px;
+    height: 54px;
+    margin-top: 20px;
+  }
+
+  .error-code {
+    font-size: clamp(64px, 22vw, 96px);
+  }
+
+  .error-title {
+    font-size: 20px;
+  }
+
+  .error-description {
+    font-size: 14px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    margin-top: 22px;
+  }
+
+  .error-btn {
+    width: 100%;
+  }
+}

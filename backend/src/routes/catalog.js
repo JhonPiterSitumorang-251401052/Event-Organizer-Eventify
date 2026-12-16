@@ -6,7 +6,7 @@ const router = express.Router()
 
 // GET /api/packages
 // Mengambil daftar paket event.
-router.get('/packages', async (_req, res) => {
+router.get('/packages', async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT id, nama_paket, harga, kapasitas_tamu,
@@ -28,13 +28,13 @@ router.get('/packages', async (_req, res) => {
       }))
     )
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 // GET /api/services
 // Mengambil jenis acara dan layanan tambahan.
-router.get('/services', async (_req, res) => {
+router.get('/services', async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT id, nama_layanan, deskripsi, harga, aktif
@@ -55,13 +55,13 @@ router.get('/services', async (_req, res) => {
       }))
     )
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 // GET /api/services/admin
 // Admin melihat semua layanan, termasuk yang nonaktif.
-router.get('/services/admin', requireAdmin, async (_req, res) => {
+router.get('/services/admin', requireAdmin, async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT id, nama_layanan, deskripsi, harga, aktif
@@ -82,13 +82,13 @@ router.get('/services/admin', requireAdmin, async (_req, res) => {
       }))
     )
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 // POST /api/services
 // Menambahkan layanan baru.
-router.post('/services', requireAdmin, async (req, res) => {
+router.post('/services', requireAdmin, async (req, res, next) => {
   try {
     const { nama, deskripsi, harga } = req.body
 
@@ -101,7 +101,7 @@ router.post('/services', requireAdmin, async (req, res) => {
     const price = Number(harga)
 
     if (!Number.isFinite(price) || price < 0) {
-      return res.status(400).json({
+      return res.status(422).json({
         message: 'Harga layanan tidak valid.',
       })
     }
@@ -124,13 +124,13 @@ router.post('/services', requireAdmin, async (req, res) => {
       aktif: row.aktif,
     })
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 // PATCH /api/services/:id
 // Mengubah informasi layanan.
-router.patch('/services/:id', requireAdmin, async (req, res) => {
+router.patch('/services/:id', requireAdmin, async (req, res, next) => {
   try {
     const { id } = req.params
     const { nama, deskripsi, harga, aktif } = req.body
@@ -160,7 +160,7 @@ router.patch('/services/:id', requireAdmin, async (req, res) => {
     }
 
     if (!Number.isFinite(newPrice) || newPrice < 0) {
-      return res.status(400).json({
+      return res.status(422).json({
         message: 'Harga layanan tidak valid.',
       })
     }
@@ -187,13 +187,13 @@ router.patch('/services/:id', requireAdmin, async (req, res) => {
       aktif: row.aktif,
     })
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 
 // DELETE /api/services/:id
 // Menonaktifkan layanan tanpa menghapus data dari database.
-router.delete('/services/:id', requireAdmin, async (req, res) => {
+router.delete('/services/:id', requireAdmin, async (req, res, next) => {
   try {
     const result = await pool.query(
       `UPDATE layanan
@@ -213,7 +213,7 @@ router.delete('/services/:id', requireAdmin, async (req, res) => {
       message: 'Layanan berhasil dinonaktifkan.',
     })
   } catch (err) {
-    res.status(500).json({ message: err.message })
+    next(err)
   }
 })
 

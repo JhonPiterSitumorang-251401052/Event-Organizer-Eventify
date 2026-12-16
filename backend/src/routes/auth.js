@@ -20,7 +20,7 @@ function buatToken(admin) {
  * Berhasil  -> { token, user: { id, nama, email, role } }
  * Gagal     -> 401 { message }
  */
-router.post('/login', async (req, res) => {
+router.post('/login', async (req, res, next) => {
   const email = (req.body?.email || '').trim().toLowerCase()
   const password = req.body?.password || ''
 
@@ -54,7 +54,7 @@ router.post('/login', async (req, res) => {
       },
     })
   } catch (err) {
-    return res.status(500).json({ message: err.message })
+    return next(err)
   }
 })
 

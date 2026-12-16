@@ -54,7 +54,7 @@ function toClient(row) {
 }
 
 // Mengambil semua jadwal
-router.get('/', requireAdmin, async (req, res) => {
+router.get('/', requireAdmin, async (req, res, next) => {
   try {
     const result = await pool.query(
       `${SELECT_JADWAL} ORDER BY j.tanggal ASC, j.id ASC`
@@ -63,12 +63,12 @@ router.get('/', requireAdmin, async (req, res) => {
     res.json(result.rows.map(toClient))
   } catch (err) {
     console.error('Gagal mengambil jadwal:', err.message)
-    res.status(500).json({ message: 'Gagal mengambil data jadwal.' })
+    next(err)
   }
 })
 
 // Mengambil jadwal berdasarkan tanggal
-router.get('/date/:tanggal', requireAdmin, async (req, res) => {
+router.get('/date/:tanggal', requireAdmin, async (req, res, next) => {
   try {
     const result = await pool.query(
       `${SELECT_JADWAL} WHERE j.tanggal = $1 ORDER BY j.id ASC`,
@@ -78,12 +78,12 @@ router.get('/date/:tanggal', requireAdmin, async (req, res) => {
     res.json(result.rows.map(toClient))
   } catch (err) {
     console.error('Gagal mengambil jadwal tanggal:', err.message)
-    res.status(500).json({ message: 'Gagal mengambil jadwal.' })
+    next(err)
   }
 })
 
 // Menambahkan jadwal
-router.post('/', requireAdmin, async (req, res) => {
+router.post('/', requireAdmin, async (req, res, next) => {
   const {
     booking_id,
     tanggal,
@@ -94,14 +94,21 @@ router.post('/', requireAdmin, async (req, res) => {
     lokasi = '',
   } = req.body
 
-  if (!tanggal || !/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
+  // Field wajib yang kosong tetap 400; format/enum yang salah 422.
+  if (!tanggal) {
     return res.status(400).json({
       message: 'Tanggal wajib diisi dengan format YYYY-MM-DD.',
     })
   }
 
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
+    return res.status(422).json({
+      message: 'Tanggal wajib diisi dengan format YYYY-MM-DD.',
+    })
+  }
+
   if (!['Terjadwal', 'Selesai'].includes(status)) {
-    return res.status(400).json({
+    return res.status(422).json({
       message: 'Status harus Terjadwal atau Selesai.',
     })
   }
@@ -140,12 +147,12 @@ router.post('/', requireAdmin, async (req, res) => {
     })
   } catch (err) {
     console.error('Gagal menambahkan jadwal:', err.message)
-    res.status(500).json({ message: 'Gagal menambahkan jadwal.' })
+    next(err)
   }
 })
 
 // Mengubah jadwal
-router.patch('/:id', requireAdmin, async (req, res) => {
+router.patch('/:id', requireAdmin, async (req, res, next) => {
   const fields = [
     ['booking_id', 'booking_id'],
     ['tanggal', 'tanggal'],
@@ -177,7 +184,7 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     req.body.status !== undefined &&
     !['Terjadwal', 'Selesai'].includes(req.body.status)
   ) {
-    return res.status(400).json({
+    return res.status(422).json({
       message: 'Status harus Terjadwal atau Selesai.',
     })
   }
@@ -186,7 +193,7 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     req.body.tanggal !== undefined &&
     !/^\d{4}-\d{2}-\d{2}$/.test(req.body.tanggal)
   ) {
-    return res.status(400).json({
+    return res.status(422).json({
       message: 'Format tanggal harus YYYY-MM-DD.',
     })
   }
@@ -218,12 +225,12 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     })
   } catch (err) {
     console.error('Gagal mengubah jadwal:', err.message)
-    res.status(500).json({ message: 'Gagal mengubah jadwal.' })
+    next(err)
   }
 })
 
 // Menghapus jadwal
-router.delete('/:id', requireAdmin, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     const result = await pool.query(
       'DELETE FROM jadwal WHERE id = $1 RETURNING id',
@@ -242,7 +249,7 @@ router.delete('/:id', requireAdmin, async (req, res) => {
     })
   } catch (err) {
     console.error('Gagal menghapus jadwal:', err.message)
-    res.status(500).json({ message: 'Gagal menghapus jadwal.' })
+    next(err)
   }
 })
 
